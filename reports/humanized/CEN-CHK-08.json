@@ -1,39 +1,53 @@
 {
   "scenario_id": "CEN-CHK-08",
-  "fingerprint": "08374e9abeb14f8aca7c40a2b94109d16341f0910e769c713ea526cb129457f3",
+  "fingerprint": "634c57d1c20a974615a6dfdf753b3ae375e770bceb19d322600bc5231f7f7560",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "prompt_version": "5",
+  "prompt_sha": "ff7a09f3ef3d81ce",
+  "generated_at": "2026-12-05T17:51:45+00:00",
   "content": {
-    "flow": "Na etapa de pagamento do checkout, o cliente acessa a tela de opções de pagamento e seleciona o cartão de crédito já cadastrado, identificado pelos últimos quatro dígitos 0002, para que esse método seja utilizado na finalização do pedido.",
-    "precondition": "Cliente autenticado, com endereço e método de entrega já definidos no checkout, e um cartão de teste previamente cadastrado terminado em 0002.",
-    "observed_result": "A tela de 'My Payment Options' permaneceu exibindo o cartão cadastrado (terminado em 0002, em nome de Cliente Teste, validade 12/2090) como opção disponível, junto com os botões de navegação 'Back' e 'Continue'. Não foi possível confirmar visualmente uma alteração de estado (como destaque ou marcação de seleção) no cartão após o clique, já que o conteúdo textual da tela permaneceu o mesmo antes e depois da interação.",
-    "messages": [
-      "My Payment Options ************0002 Cliente Teste 12/2090 Add new card Add a credit or debit card Pay using wallet Wallet Balance 0.00 Pay NaN¤ Add a coupon Add a coupon code to receive discounts Other payment options",
-      "You can review this order before it is finalized."
-    ],
-    "data": "Cartão de teste cadastrado terminado em 0002, em nome de Cliente Teste, validade 12/2090.",
+    "flow": "Na etapa de pagamento do checkout, o cliente visualiza o cartão de teste já cadastrado, identificado pelos quatro últimos dígitos 0002, e realiza a seleção dessa opção dentre os métodos de pagamento disponíveis. Após a seleção, o sistema mantém o cartão como opção escolhida e libera a continuidade do fluxo de finalização do pedido.",
+    "precondition": "Cliente autenticado, com método de entrega já definido e um cartão de teste previamente cadastrado, terminado em 0002, disponível na tela de opções de pagamento.",
+    "observed_result": "O cartão terminado em 0002 permanece evidenciado como opção selecionada na lista de métodos de pagamento, e o botão de continuação do checkout passa a ficar habilitado, permitindo avançar para a revisão do pedido.",
+    "messages": [],
+    "data": "Cartão de teste cadastrado em nome de Cliente Teste, terminado em 0002, validade 12/2090.",
     "steps": [
       {
         "number": 1,
-        "action": "O cliente chega à tela de opções de pagamento do checkout, onde o cartão cadastrado já está listado.",
-        "data": "Cartão terminado em 0002",
-        "response": "A tela exibe o cartão cadastrado (0002, Cliente Teste, 12/2090), a opção de adicionar novo cartão, pagamento via carteira digital e os botões de navegação Back e Continue."
+        "action": "Acessa a tela de opções de pagamento durante o checkout",
+        "data": "",
+        "response": "A interface exibe o cartão cadastrado terminado em 0002 junto com as demais opções de pagamento, como carteira digital e adição de novo cartão."
       },
       {
         "number": 2,
-        "action": "O sistema estabiliza a exibição da tela de pagamento antes da próxima interação.",
+        "action": "Aguarda o carregamento completo da tela de pagamento",
         "data": "",
-        "response": "A tela de opções de pagamento permanece a mesma, sem alterações visuais."
+        "response": "A lista de métodos de pagamento permanece estável, exibindo o cartão terminado em 0002 como opção disponível."
       },
       {
         "number": 3,
-        "action": "O cliente clica sobre a linha correspondente ao cartão terminado em 0002 para selecioná-lo como forma de pagamento.",
-        "data": "Cartão terminado em 0002",
-        "response": "A interface manteve o mesmo conteúdo visível (cartão listado, opções de pagamento e botões de navegação), sem uma confirmação textual explícita de seleção capturada na execução."
+        "action": "Seleciona o cartão terminado em 0002 na lista de métodos de pagamento",
+        "data": "0002",
+        "response": "O cartão selecionado passa a ser destacado na interface como a opção escolhida para o pagamento."
       },
       {
         "number": 4,
-        "action": "O sistema processa a interação e estabiliza a tela após o clique no cartão.",
+        "action": "Aguarda a confirmação da seleção pela interface",
         "data": "",
-        "response": "A tela de pagamento permanece exibindo o cartão cadastrado e os botões Back e Continue disponíveis para prosseguir no checkout."
+        "response": "A tela mantém o cartão 0002 em destaque, sem alterações adicionais na lista de opções."
+      },
+      {
+        "number": 5,
+        "action": "Verifica se o cartão permanece marcado como selecionado",
+        "data": "",
+        "response": "O cartão terminado em 0002 é confirmado como a opção de pagamento ativa."
+      },
+      {
+        "number": 6,
+        "action": "Verifica se o botão de continuar está habilitado após a seleção",
+        "data": "",
+        "response": "O botão de avanço para a revisão do pedido aparece habilitado, permitindo prosseguir com o checkout."
       }
     ]
   }

@@ -1,24 +1,38 @@
 {
   "scenario_id": "CEN-CAT-11",
-  "fingerprint": "01ed689bbf3a6b9dee55c69c891e1454788babd999ac3dd2276cad19067ce0f9",
+  "fingerprint": "15dba5efed0fd68634f26b66d803c2fa6a1d9db49b82f7008c624742c417e1d8",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "prompt_version": "5",
+  "prompt_sha": "ff7a09f3ef3d81ce",
+  "generated_at": "2026-12-05T17:51:36+00:00",
   "content": {
-    "flow": "O cenário valida se o preço de um produto específico é exibido corretamente na listagem do catálogo. O usuário acessa a página inicial da loja e localiza o item Apple Juice (1000ml) entre os produtos listados, conferindo o valor monetário associado a ele antes de qualquer decisão de compra.",
-    "precondition": "O catálogo de produtos deve estar disponível e acessível ao cliente, exibindo a listagem padrão de itens na página inicial.",
-    "observed_result": "Ao carregar a página inicial, a listagem de produtos foi exibida com todos os itens visíveis, incluindo Apple Juice (1000ml) com o valor de 1.99¤ claramente apresentado ao lado do botão de adicionar ao carrinho. A grade de produtos permaneceu estável durante a espera, confirmando que o preço exibido corresponde ao carregamento inicial do catálogo, sem qualquer indicação de erro ou ausência de valor.",
-    "messages": [],
-    "data": "Produto: Apple Juice (1000ml), preço exibido: 1.99¤.",
+    "flow": "O cliente acessa a listagem de produtos do catálogo com o objetivo de verificar o valor cobrado por um item específico. Ao carregar a página inicial, o sistema exibe a grade de produtos com seus respectivos preços, permitindo que o cliente localize visualmente o item desejado e confirme o valor exibido ao lado dele.",
+    "precondition": "O catálogo de produtos está disponível e acessível ao cliente, exibindo a listagem padrão de itens com seus preços.",
+    "observed_result": "A grade de produtos foi carregada com sucesso, exibindo diversos itens junto de seus preços correspondentes. Entre eles, o item Apple Juice (1000ml) aparece listado com o preço de 1.99¤, confirmando que o valor está disponível para consulta pelo cliente diretamente na listagem.",
+    "messages": [
+      "Language has been changed to English Force page reload",
+      "This website uses fruit cookies to ensure you get the juiciest tracking experience. But me wait! Me want it!"
+    ],
+    "data": "Produto consultado: Apple Juice (1000ml), preço exibido: 1.99¤.",
     "steps": [
       {
         "number": 1,
-        "action": "O usuário acessa a página inicial da loja, onde a listagem completa de produtos é carregada.",
+        "action": "O cliente acessa a página inicial do catálogo de produtos.",
         "data": "Página inicial do catálogo",
-        "response": "A interface exibiu a grade de produtos com nomes e preços, incluindo Apple Juice (1000ml) com valor de 1.99¤ e o botão para adicionar ao carrinho posicionado ao lado do preço."
+        "response": "A listagem de produtos é carregada, exibindo itens como Apple Juice (1000ml) por 1.99¤, Banana Juice (1000ml) por 1.99¤, Berry Juice (1000ml) por 3.49¤, entre outros, cada um com seu respectivo preço visível."
       },
       {
         "number": 2,
-        "action": "O usuário aguarda a estabilização da interface para confirmar que os dados exibidos permanecem consistentes.",
+        "action": "O cliente aguarda a interface estabilizar antes de localizar o produto desejado.",
         "data": "",
-        "response": "A listagem de produtos manteve-se inalterada, com o preço de Apple Juice (1000ml) permanecendo visível em 1.99¤, sem alterações ou mensagens de erro."
+        "response": "A listagem de produtos permanece exibida sem alterações relevantes, mantendo os preços já carregados visíveis, incluindo o de Apple Juice (1000ml)."
+      },
+      {
+        "number": 3,
+        "action": "O cliente localiza o item Apple Juice na listagem e confere o preço associado a ele.",
+        "data": "Apple Juice (1000ml)",
+        "response": "O preço de 1.99¤ é exibido junto ao nome do produto Apple Juice (1000ml) na grade de itens, confirmando a informação consultada pelo cliente."
       }
     ]
   }

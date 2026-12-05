@@ -1,50 +1,61 @@
 {
   "scenario_id": "CEN-CAR-07",
-  "fingerprint": "f6003d4f0c7455457e1237ad790e21a1f1a70531c19d39c41927a3f78a377060",
+  "fingerprint": "27852111e08409de7aa05ecbbfa71eb0c4ed128f7bdbe0bb8cc49b330e5af272",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "prompt_version": "5",
+  "prompt_sha": "ff7a09f3ef3d81ce",
+  "generated_at": "2026-12-05T17:50:28+00:00",
   "content": {
-    "flow": "O teste verifica se um item adicionado ao carrinho permanece registrado quando o cliente navega para outras áreas da loja antes de retornar ao carrinho. Partindo da listagem de produtos, o item Apple Juice foi incluído na seleção de compra, e em seguida o cliente navegou até a área de busca de produtos antes de acessar a tela do carrinho para conferir se o item ainda estava presente.",
-    "precondition": "O catálogo de produtos estava disponível e acessível, com o carrinho inicialmente vazio (indicador de carrinho exibindo zero itens).",
-    "observed_result": "O indicador de carrinho passou de 0 para 1 item imediatamente após a adição do produto, permanecendo com essa contagem durante a navegação pela área de busca. Ao acessar a tela do carrinho, o item Apple Juice (1000ml) estava listado com quantidade 1, preço unitário de 1.99¤ e valor total de 1.99¤, confirmando que a seleção não foi perdida ao mudar de tela.",
+    "flow": "O cenário reproduz a jornada de um cliente que seleciona um produto na vitrine, confirma sua inclusão no carrinho e, ao migrar para a área do carrinho, verifica se o item permanece disponível para a compra. A interação demonstra que o estado do carrinho é mantido mesmo após a navegação entre páginas da loja.",
+    "precondition": "A listagem de produtos estava carregada e acessível, com o carrinho inicialmente vazio (indicador de itens no ícone do carrinho em zero).",
+    "observed_result": "Após a adição do produto, o indicador do carrinho passou de 0 para 1 item e uma confirmação de inclusão foi exibida na tela de produtos. Ao acessar a página do carrinho, o item Apple Juice (1000ml) permaneceu listado com quantidade 1, preço unitário de 1.99¤ e valor total de 1.99¤, confirmando que a seleção não foi perdida durante a troca de tela.",
     "messages": [
       "Placed Apple Juice (1000ml) into basket."
     ],
-    "data": "Produto: Apple Juice (1000ml), quantidade: 1, preço unitário: 1.99¤.",
+    "data": "Produto: Apple Juice (1000ml); Quantidade: 1; Preço unitário: 1.99¤; Total: 1.99¤",
     "steps": [
       {
         "number": 1,
-        "action": "O cliente acessou a página inicial com a listagem de produtos.",
+        "action": "Usuário acessou a página inicial de produtos da loja.",
         "data": "",
-        "response": "A página exibiu o catálogo completo de produtos com o indicador de carrinho mostrando 0 itens."
+        "response": "A listagem completa de produtos foi exibida, incluindo o item Apple Juice (1000ml) com preço de 1.99¤ e o carrinho indicando 0 itens."
       },
       {
         "number": 2,
-        "action": "O cliente selecionou a opção de adicionar o produto Apple Juice ao carrinho.",
+        "action": "Usuário selecionou a opção de adicionar o produto Apple Juice (1000ml) ao carrinho.",
         "data": "Apple Juice (1000ml)",
-        "response": "O indicador de carrinho foi atualizado de 0 para 1 item, e uma confirmação informou que o produto havia sido colocado no carrinho."
+        "response": "O indicador do carrinho foi atualizado de 0 para 1 item, refletindo a inclusão do produto."
       },
       {
         "number": 3,
-        "action": "O cliente navegou para a área de busca de produtos, afastando-se da tela inicial.",
+        "action": "Usuário navegou para outra área da aplicação, afastando-se da tela de produtos.",
         "data": "",
-        "response": "A interface carregou a tela de busca, mantendo o indicador de carrinho com 1 item visível no cabeçalho."
+        "response": "A interface manteve o indicador do carrinho com 1 item durante a transição de tela."
       },
       {
         "number": 4,
-        "action": "O cliente aguardou o carregamento completo da área de busca.",
+        "action": "Sistema aguardou o carregamento completo da nova tela antes de prosseguir.",
         "data": "",
-        "response": "O conteúdo da página de busca foi totalmente exibido, sem alteração na contagem do carrinho."
+        "response": "A listagem de produtos permaneceu estável, sem alterações na contagem do carrinho."
       },
       {
         "number": 5,
-        "action": "O cliente acessou a tela do carrinho para verificar os itens selecionados.",
+        "action": "Usuário acessou a página do carrinho de compras.",
         "data": "",
-        "response": "A tela do carrinho exibiu o produto Apple Juice (1000ml) com quantidade 1, preço unitário de 1.99¤ e preço total de 1.99¤, confirmando a persistência do item."
+        "response": "A tela do carrinho exibiu o item Apple Juice (1000ml) com quantidade 1, preço de 1.99¤ e total de 1.99¤, junto da mensagem de confirmação de que o produto havia sido colocado no carrinho."
       },
       {
         "number": 6,
-        "action": "O cliente aguardou a estabilização da tela do carrinho.",
+        "action": "Sistema aguardou a estabilização da tela do carrinho.",
         "data": "",
-        "response": "A tela permaneceu exibindo o mesmo item e valores, sem mudanças adicionais."
+        "response": "As informações do item permaneceram inalteradas, confirmando a persistência do produto selecionado."
+      },
+      {
+        "number": 7,
+        "action": "Usuário conferiu os dados do item listado no carrinho.",
+        "data": "Apple Juice (1000ml), quantidade 1, 1.99¤",
+        "response": "O item e seus valores continuaram visíveis exatamente como registrados após a adição, confirmando que o carrinho manteve o estado entre as navegações."
       }
     ]
   }

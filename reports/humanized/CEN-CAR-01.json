@@ -1,10 +1,15 @@
 {
   "scenario_id": "CEN-CAR-01",
-  "fingerprint": "5dff86702e65989fc8cd23f9dbd96e90ad98b8676124aed3ca5818861780d675",
+  "fingerprint": "bdb9289e736ab2eee9affd31620c4ff7c950e28210b4858a063bed02a378cd97",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "prompt_version": "5",
+  "prompt_sha": "ff7a09f3ef3d81ce",
+  "generated_at": "2026-12-05T17:49:37+00:00",
   "content": {
-    "flow": "O cenário valida a adição de um item do catálogo ao carrinho de compras. Partindo da listagem de produtos, o usuário aciona o controle de inclusão associado ao produto Apple Juice (1000ml); a interface responde atualizando o indicador do carrinho e confirmando a inclusão por meio de uma notificação temporária, demonstrando que o item passou a integrar a seleção de compra do cliente.",
-    "precondition": "O catálogo de produtos está carregado e disponível na página inicial, exibindo itens com preço e botão de inclusão no carrinho, antes de qualquer interação do usuário.",
-    "observed_result": "Após a ação sobre o produto Apple Juice (1000ml), o contador do carrinho, antes zerado, passou a exibir 1 item, e uma notificação confirmando a inclusão do produto no carrinho foi exibida na tela. A listagem de produtos permaneceu visível e inalterada, evidenciando que apenas o estado do carrinho foi afetado.",
+    "flow": "O cenário valida a jornada de inclusão de um produto no carrinho de compras a partir da listagem de produtos. O usuário acessa a página inicial, confirma que o carrinho está vazio e seleciona o produto Apple Juice (1000ml) para adicioná-lo. Após a ação, o contador do carrinho é atualizado e uma confirmação de inclusão é exibida, demonstrando que o item passou a compor o pedido em andamento.",
+    "precondition": "O catálogo de produtos está disponível para navegação e o carrinho do usuário está vazio (indicador 'Your Basket' exibindo 0 itens).",
+    "observed_result": "O indicador do carrinho, inicialmente em 0, passou a exibir 1 item após a ação sobre o produto Apple Juice (1000ml), e uma confirmação de que o produto foi colocado no carrinho foi exibida na tela.",
     "messages": [
       "Placed Apple Juice (1000ml) into basket."
     ],
@@ -12,21 +17,33 @@
     "steps": [
       {
         "number": 1,
-        "action": "Acessar a página inicial da loja, onde o catálogo de produtos é exibido com preços e botões de inclusão no carrinho",
-        "data": "Página inicial",
-        "response": "A listagem completa de produtos foi carregada, incluindo o item Apple Juice (1000ml) com preço de 1.99¤ e o indicador do carrinho exibindo 0 itens"
+        "action": "Usuário acessa a página inicial da loja, onde a listagem de produtos é carregada.",
+        "data": "",
+        "response": "A página exibe a listagem completa de produtos disponíveis, incluindo Apple Juice (1000ml), com o indicador do carrinho mostrando 0 itens."
       },
       {
         "number": 2,
-        "action": "Selecionar o controle de inclusão no carrinho correspondente ao produto Apple Juice (1000ml)",
-        "data": "Apple Juice (1000ml)",
-        "response": "O indicador do carrinho foi atualizado para 1 item e uma mensagem de confirmação informando que o produto foi colocado no carrinho foi exibida na interface"
+        "action": "Usuário verifica o estado inicial do carrinho antes de realizar a compra.",
+        "data": "",
+        "response": "O indicador 'Your Basket' confirma que o carrinho está vazio, exibindo 0 itens."
       },
       {
         "number": 3,
-        "action": "Aguardar a estabilização da interface após a inclusão do item",
+        "action": "Usuário seleciona a opção de adicionar o produto Apple Juice (1000ml) ao carrinho.",
+        "data": "Apple Juice (1000ml)",
+        "response": "O indicador do carrinho é atualizado imediatamente, passando a exibir 1 item."
+      },
+      {
+        "number": 4,
+        "action": "Usuário aguarda a confirmação da interface após a inclusão do produto.",
         "data": "",
-        "response": "A tela manteve o indicador do carrinho em 1 item e a listagem de produtos permaneceu exibida sem alterações adicionais"
+        "response": "A interface exibe a mensagem de confirmação informando que o Apple Juice (1000ml) foi colocado no carrinho."
+      },
+      {
+        "number": 5,
+        "action": "Usuário confirma que o carrinho reflete a inclusão do produto.",
+        "data": "",
+        "response": "O indicador 'Your Basket' permanece exibindo 1 item, confirmando que o produto foi efetivamente adicionado."
       }
     ]
   }

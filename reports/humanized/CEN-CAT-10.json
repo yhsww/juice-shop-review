@@ -1,32 +1,61 @@
 {
   "scenario_id": "CEN-CAT-10",
-  "fingerprint": "f70f9acb79dd7310c5c24a00d9edc664353e6c26c7c0c65fa9041e1b1b6be357",
+  "fingerprint": "6df77c642f98033e200076f8cdeb378c47ae8ff975c7d785c1fd4123a37af8c3",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "prompt_version": "5",
+  "prompt_sha": "ff7a09f3ef3d81ce",
+  "generated_at": "2026-12-05T17:51:27+00:00",
   "content": {
-    "flow": "O teste avalia a navegação entre páginas da listagem de produtos do catálogo. Partindo da primeira página, com itens como Apple Juice, Apple Pomace e Banana Juice exibidos de 1 a 16 de 46 produtos, o usuário aciona o controle de paginação para avançar. Em resposta, a listagem é substituída por um novo conjunto de produtos, passando a exibir os itens de 17 a 32 de 46, incluindo Melon Bike, Melon Juice e diversos itens da linha OWASP Juice Shop (camisetas, adesivos, canecas, entre outros), alguns deles marcados como 'Sold Out' ou com indicação de estoque limitado ('Only 3 left').",
-    "precondition": "O catálogo precisa conter produtos suficientes para serem distribuídos em múltiplas páginas, com indicação de contagem total de itens e controle de paginação disponível na listagem.",
-    "observed_result": "Após avançar a página, a grade de produtos foi completamente substituída: a primeira leva de itens (Apple Juice, Apple Pomace, Banana Juice, entre outros) deu lugar a uma nova leva (Melon Bike, Melon Juice, produtos licenciados OWASP Juice Shop), e o indicador de posição passou de '1 – 16 de 46' para '17 – 32 de 46', confirmando o avanço efetivo entre páginas do catálogo.",
+    "flow": "O cenário valida a navegação paginada do catálogo de produtos, verificando se o avanço e o retorno entre páginas atualizam corretamente a listagem exibida. O cliente parte da primeira página do catálogo, avança para a página seguinte usando o controle de paginação e, em seguida, retorna à página anterior, observando se os produtos exibidos correspondem ao intervalo esperado em cada etapa.",
+    "precondition": "O catálogo possui produtos suficientes para serem distribuídos em múltiplas páginas, com exibição de 16 itens por página em um total de 46 produtos cadastrados.",
+    "observed_result": "Ao avançar a página, a listagem deixou de exibir os produtos iniciais (como Apple Juice) e passou a mostrar os itens do intervalo seguinte (17 a 32 de 46), incluindo produtos como Melon Bike, Melon Juice e itens da linha OWASP Juice Shop. Ao retornar à página anterior, a listagem voltou a exibir o intervalo inicial (1 a 16 de 46), com o produto Apple Juice novamente visível no topo da lista, confirmando que a navegação entre páginas altera corretamente o conjunto de produtos apresentado.",
     "messages": [
       "Language has been changed to English Force page reload"
     ],
-    "data": "Nenhum dado adicional foi utilizado; a interação ocorreu apenas sobre os controles de paginação da listagem de produtos.",
+    "data": "Catálogo com 46 produtos distribuídos em páginas de 16 itens cada.",
     "steps": [
       {
         "number": 1,
-        "action": "Usuário acessa a página inicial do catálogo de produtos.",
-        "data": "Página inicial do catálogo",
-        "response": "A listagem exibe a primeira página de produtos (itens 1 a 16 de 46), incluindo Apple Juice, Apple Pomace, Banana Juice, Basil Smoothie e Berry Juice, com preços e botões de adicionar ao carrinho visíveis para cada item."
+        "action": "Acessar a página inicial do catálogo de produtos.",
+        "data": "",
+        "response": "A listagem exibiu os primeiros produtos do catálogo, incluindo Apple Juice, Apple Pomace e Banana Juice, com o indicador de paginação mostrando o intervalo inicial de itens."
       },
       {
         "number": 2,
-        "action": "Usuário aciona o controle de avançar página na listagem de produtos.",
-        "data": "Controle de paginação 'Next'",
-        "response": "A listagem é atualizada para exibir o próximo conjunto de produtos (itens 17 a 32 de 46), substituindo os itens anteriores por Melon Bike, Melon Juice e itens da linha de produtos licenciados OWASP Juice Shop, alguns indicados como esgotados ('Sold Out') ou com estoque limitado."
+        "action": "Clicar no controle de paginação \"Next\" para avançar para a próxima página de produtos.",
+        "data": "",
+        "response": "A listagem foi atualizada, passando a exibir o intervalo de 17 a 32 de 46 produtos, com itens como Melon Bike e Melon Juice substituindo os produtos exibidos anteriormente."
       },
       {
         "number": 3,
-        "action": "Usuário aguarda a estabilização da interface após a mudança de página.",
-        "data": "Nenhum dado adicional",
-        "response": "A listagem permanece exibindo o conteúdo da segunda página (itens 17 a 32 de 46), sem novas alterações visuais, confirmando que a transição entre páginas se completou."
+        "action": "Aguardar a conclusão da atualização da listagem após o avanço de página.",
+        "data": "",
+        "response": "A interface manteve estável a exibição do intervalo 17 a 32 de 46, sem novas alterações visuais além da transição já ocorrida."
+      },
+      {
+        "number": 4,
+        "action": "Conferir se o indicador de paginação reflete o novo intervalo e se o produto da primeira página não está mais presente.",
+        "data": "",
+        "response": "O indicador de paginação confirmou o intervalo 17 a 32 de 46, e o produto Apple Juice (1000ml) não constava mais na listagem exibida."
+      },
+      {
+        "number": 5,
+        "action": "Clicar no controle de paginação \"Previous\" para retornar à página anterior.",
+        "data": "",
+        "response": "A listagem retornou ao intervalo inicial de 1 a 16 de 46, voltando a exibir produtos como Apple Juice, Apple Pomace e Banana Juice."
+      },
+      {
+        "number": 6,
+        "action": "Aguardar a conclusão da atualização da listagem após o retorno de página.",
+        "data": "",
+        "response": "A interface manteve estável a exibição do intervalo 1 a 16 de 46, sem novas alterações visuais adicionais."
+      },
+      {
+        "number": 7,
+        "action": "Conferir se o indicador de paginação voltou ao intervalo inicial e se o produto da primeira página está novamente visível.",
+        "data": "",
+        "response": "O indicador de paginação confirmou o intervalo 1 a 16 de 46, com o produto Apple Juice (1000ml) novamente presente na listagem."
       }
     ]
   }

@@ -1,38 +1,49 @@
 {
   "scenario_id": "CEN-CAT-04",
-  "fingerprint": "da9b71f515fbf93bbe9b041c8f5104782d420ec7dc0e5de1f1d67388c5279aa6",
+  "fingerprint": "1e757b41a4f584308c256eac3fc1282d6ca4fd3e42a4c1f01d3239a8b1e585d9",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "prompt_version": "5",
+  "prompt_sha": "ff7a09f3ef3d81ce",
+  "generated_at": "2026-12-05T17:51:01+00:00",
   "content": {
-    "flow": "O cliente acessa a área de busca do catálogo e utiliza apenas uma parte do nome de um produto para localizar itens relacionados. Ao digitar o termo parcial e confirmar a pesquisa, o sistema interpreta a entrada e filtra a listagem de produtos, exibindo somente os itens cujo nome contém a sequência de caracteres informada, mesmo sem o nome completo ter sido digitado.",
-    "precondition": "O catálogo de produtos está disponível e acessível, exibindo inicialmente a listagem completa de itens antes de qualquer pesquisa ser realizada.",
-    "observed_result": "Após a pesquisa com o termo parcial, a listagem de produtos foi reduzida de 46 itens (visualização completa do catálogo) para apenas 4 resultados, passando a exibir o título 'Search Results - Appl' e os produtos Apple Juice (1000ml), Apple Pomace, OWASP Snakes and Ladders - Web Applications e Pineapple Juice (1000ml), todos contendo a sequência 'Appl' no nome. A contagem de itens exibida também foi atualizada para refletir o novo total filtrado.",
+    "flow": "O cenário valida a busca por produtos a partir de um termo parcial. Partindo da listagem completa do catálogo, o cliente utilizou o campo de pesquisa para digitar uma parte do nome de um produto e confirmou a busca pressionando Enter. A interface substituiu a lista geral de produtos por um conjunto filtrado, restrito aos itens cujo nome contém o termo informado.",
+    "precondition": "O catálogo de produtos estava disponível e carregado, exibindo inicialmente a listagem completa de itens.",
+    "observed_result": "Após a busca, a listagem de produtos deixou de exibir o catálogo completo e passou a mostrar apenas os itens relacionados ao termo pesquisado, incluindo produtos cujo nome contém parcialmente o texto buscado. Itens sem relação com o termo, antes visíveis, não apareceram mais na lista, e o cabeçalho da página passou a indicar que os resultados correspondem à pesquisa realizada.",
     "messages": [
       "Search Results - Appl"
     ],
-    "data": "Termo de busca parcial: Appl",
+    "data": "Termo de busca: Appl",
     "steps": [
       {
         "number": 1,
-        "action": "Usuário acessa a tela de busca de produtos a partir da navegação do catálogo.",
+        "action": "O cliente acessou a página de produtos, que inicialmente exibia a listagem completa do catálogo.",
         "data": "",
-        "response": "A interface carrega a listagem completa de produtos disponíveis, exibindo itens como Apple Juice, Banana Juice e outros, totalizando 46 produtos distribuídos em páginas."
+        "response": "A página carregou normalmente, exibindo todos os produtos disponíveis, incluindo itens como Apple Juice, Banana Juice e Carrot Juice."
       },
       {
         "number": 2,
-        "action": "Usuário digita o termo parcial no campo de busca.",
+        "action": "O cliente preencheu o campo de busca com um termo parcial referente a um produto.",
         "data": "Appl",
-        "response": "O campo de busca recebe o texto digitado, mantendo a listagem completa de produtos visível até a confirmação da pesquisa."
+        "response": "O campo de busca recebeu o texto digitado, mantendo momentaneamente a listagem completa visível enquanto a entrada era processada."
       },
       {
         "number": 3,
-        "action": "Usuário confirma a pesquisa pressionando Enter.",
+        "action": "O cliente confirmou a pesquisa pressionando Enter no campo de busca.",
         "data": "",
-        "response": "A interface atualiza o título da página para 'Search Results - Appl' e substitui a listagem completa por um conjunto filtrado de 4 produtos cujos nomes contêm o termo pesquisado: Apple Juice (1000ml), Apple Pomace, OWASP Snakes and Ladders - Web Applications e Pineapple Juice (1000ml)."
+        "response": "A lista de produtos foi substituída por um conjunto filtrado, exibindo apenas itens compatíveis com o termo pesquisado, como Apple Juice, Apple Pomace, Pineapple Juice e um item adicional relacionado ao termo, totalizando 4 resultados."
       },
       {
         "number": 4,
-        "action": "Usuário aguarda a estabilização da tela após a aplicação do filtro.",
+        "action": "O cliente aguardou a estabilização da interface após a pesquisa.",
         "data": "",
-        "response": "A listagem filtrada permanece estável, confirmando que os 4 resultados correspondentes ao termo parcial continuam exibidos sem novas alterações."
+        "response": "A listagem filtrada permaneceu exibida sem alterações adicionais, confirmando que o resultado da busca já estava consolidado."
+      },
+      {
+        "number": 5,
+        "action": "O cliente conferiu os resultados exibidos para validar se correspondiam ao termo pesquisado.",
+        "data": "",
+        "response": "A página manteve o cabeçalho indicando o termo buscado e exibiu somente produtos relacionados a ele, sem a presença de itens como Banana Juice, que não possuem relação com o termo informado."
       }
     ]
   }

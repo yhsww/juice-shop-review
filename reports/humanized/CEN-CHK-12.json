@@ -1,30 +1,51 @@
 {
   "scenario_id": "CEN-CHK-12",
-  "fingerprint": "51952f6d90ba517bb3eef029138a69b20623f5f1f74d9499d8e34b059c26489d",
+  "fingerprint": "f9ed5243b3d8f8d44a582ffab2d872475ef0940a2eca931495743470f39a2dd0",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "prompt_version": "5",
+  "prompt_sha": "ff7a09f3ef3d81ce",
+  "generated_at": "2026-12-05T17:52:12+00:00",
   "content": {
-    "flow": "Na etapa de pagamento do checkout, o cliente interage com a seção de métodos disponíveis para localizar alternativas ao cartão cadastrado. Ao acionar o item 'Other payment options', a área correspondente se expande e passa a exibir uma lista de formas de pagamento adicionais, sem que o cliente precise sair da tela de revisão do pedido.",
-    "precondition": "Cliente autenticado, com a etapa de pagamento do checkout acessível e a seção 'Other payment options' visível, porém ainda recolhida, na tela 'My Payment Options'.",
-    "observed_result": "A seção 'Other payment options', inicialmente apresentada apenas como um título recolhido, foi expandida e passou a listar as opções adicionais disponíveis: Donations, Credit Card, Merchandise, Spreadshirt (US), Spreadshirt (DE), StickerYou, Leanpub e OpenSea. Os elementos já existentes na tela, como 'Add new card' e 'Pay using wallet' com saldo 0.00, permaneceram visíveis acima da nova lista, e os botões de navegação 'Back' e 'Continue' continuaram disponíveis.",
-    "messages": [],
-    "data": "Nenhum dado adicional foi utilizado; a interação ocorreu sobre a seção 'Other payment options' da tela de pagamento.",
+    "flow": "Na etapa de pagamento, o cliente localiza a seção recolhida 'Other payment options', inicialmente exibida sem seus itens internos. Ao interagir com essa seção, ela se expande e passa a apresentar uma lista de alternativas de pagamento adicionais, como doações, cartão de crédito, lojas de merchandise, Spreadshirt, StickerYou, Leanpub e OpenSea, que antes não estavam visíveis na tela.",
+    "precondition": "Cliente autenticado, na etapa de pagamento do pedido, com a seção 'Other payment options' disponível porém ainda recolhida, exibindo apenas as opções de novo cartão, carteira e cupom.",
+    "observed_result": "A seção 'Other payment options' deixa de ser apenas um título e passa a exibir uma lista de opções adicionais de pagamento (Donations, Credit Card, Merchandise, Spreadshirt US, Spreadshirt DE, StickerYou, Leanpub e OpenSea), que não estavam presentes na tela antes da interação.",
+    "messages": [
+      "Other payment options",
+      "Donations (Thank you for supporting OWASP Juice Shop!)",
+      "Merchandise (Official stores for OWASP Juice Shop apparel, mugs and stickers!)"
+    ],
+    "data": "Nenhum dado adicional foi utilizado na interação.",
     "steps": [
       {
         "number": 1,
-        "action": "O cliente acessa a tela de pagamento do checkout ('My Payment Options'), onde ficam visíveis as opções de adicionar cartão, pagar com carteira e a seção recolhida de outras opções de pagamento.",
-        "data": "",
-        "response": "A tela carregou exibindo as opções 'Add new card', 'Pay using wallet' (com saldo de 0.00), o campo para cupom de desconto e a seção 'Other payment options' ainda fechada, além dos botões 'Back' e 'Continue'."
+        "action": "O cliente acessa a etapa de pagamento do pedido.",
+        "data": "Nenhum",
+        "response": "A página de pagamento é carregada exibindo as opções padrão: adicionar novo cartão, pagamento via carteira, cupom e a seção recolhida 'Other payment options'."
       },
       {
         "number": 2,
-        "action": "O cliente clica sobre o item 'Other payment options' para expandir a lista de alternativas de pagamento.",
-        "data": "",
-        "response": "A seção se expandiu e passou a exibir as opções adicionais: Donations, Credit Card, Merchandise, Spreadshirt (US), Spreadshirt (DE), StickerYou, Leanpub e OpenSea, mantendo visíveis os elementos anteriores da tela."
+        "action": "O cliente verifica o estado inicial da tela, confirmando que a seção 'Other payment options' está visível mas ainda recolhida.",
+        "data": "Nenhum",
+        "response": "Apenas o título 'Other payment options' aparece na tela; nenhuma das opções internas, como 'Merchandise', está visível ainda."
       },
       {
         "number": 3,
-        "action": "O cliente aguarda a estabilização da interface após a expansão da seção.",
-        "data": "",
-        "response": "Nenhuma alteração adicional foi detectada; a lista de outras opções de pagamento permaneceu expandida e exibida da mesma forma."
+        "action": "O cliente clica sobre a seção 'Other payment options' para expandi-la.",
+        "data": "Nenhum",
+        "response": "A seção se expande e passa a exibir uma lista de alternativas de pagamento adicionais, incluindo Donations, Credit Card, Merchandise, Spreadshirt (US), Spreadshirt (DE), StickerYou, Leanpub e OpenSea."
+      },
+      {
+        "number": 4,
+        "action": "O cliente aguarda a interface estabilizar após a expansão da seção.",
+        "data": "Nenhum",
+        "response": "A lista de opções adicionais permanece visível e estável, sem novas alterações na tela."
+      },
+      {
+        "number": 5,
+        "action": "O cliente confirma que os itens da seção expandida estão disponíveis, verificando especificamente a presença de 'Donations' e 'Merchandise'.",
+        "data": "Nenhum",
+        "response": "Ambas as opções, 'Donations' e 'Merchandise', estão presentes na lista exibida, confirmando que a expansão da seção ocorreu corretamente."
       }
     ]
   }

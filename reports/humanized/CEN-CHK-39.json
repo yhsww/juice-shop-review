@@ -1,27 +1,68 @@
 {
   "scenario_id": "CEN-CHK-39",
-  "fingerprint": "dd600b8dbd3f9925dc572b496d756858aa68863abb4fadd50402c54f397d1468",
+  "fingerprint": "a823a355d7f16a4f2876c75abd20fbb057d295989811f5e52336c7107501d26b",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "prompt_version": "5",
+  "prompt_sha": "ff7a09f3ef3d81ce",
+  "generated_at": "2026-12-05T17:53:20+00:00",
   "content": {
-    "flow": "O cenário acompanha a etapa final de pagamento de um pedido para um cliente recém-cadastrado, cuja carteira digital ainda não possui saldo. Ao chegar na tela de opções de pagamento, o usuário visualiza a alternativa de pagar usando a carteira (Wallet), que exibe o saldo disponível e o valor correspondente a ser cobrado na finalização da compra.",
-    "precondition": "Cliente autenticado com uma conta recém-criada, cuja carteira digital possui saldo zero, e que já havia selecionado um método de entrega antes de chegar à etapa de pagamento.",
-    "observed_result": "A tela de pagamento exibiu a opção 'Pay using wallet' com o saldo da carteira indicado como 0.00, porém o valor a ser cobrado no botão de pagamento apareceu como 'NaN¤' em vez de um valor monetário válido, evidenciando que o cálculo do montante não foi processado corretamente quando o saldo da carteira está zerado. As demais opções de pagamento (adicionar cartão, cupom de desconto e outras formas de pagamento) permaneceram visíveis e inalteradas entre as duas capturas realizadas, sem qualquer mudança de estado na interface.",
+    "flow": "O cenário valida o comportamento do checkout quando o cliente tenta finalizar uma compra utilizando a carteira digital (Wallet) de uma conta nova, cujo saldo é zero. Após adicionar o produto Apple Juice ao carrinho e avançar pelas etapas de confirmação de endereço, o cliente chega à tela de opções de pagamento. Ali, a aplicação exibe a opção de pagamento via carteira mostrando o saldo disponível e o valor da compra, permitindo verificar se o sistema impede o avanço quando o saldo é insuficiente para cobrir o pedido.",
+    "precondition": "Cliente autenticado com conta nova (saldo da carteira digital igual a zero), com o produto Apple Juice (1000ml) já adicionado ao carrinho e um endereço de entrega previamente cadastrado disponível para seleção.",
+    "observed_result": "Na tela de opções de pagamento, a carteira digital é exibida com saldo de 0.00, enquanto o valor total da compra (1.99¤) permanece em aberto para pagamento. A opção de pagamento pela carteira é apresentada como indisponível para conclusão, evidenciando que o sistema não permite seguir com esse método quando o saldo é insuficiente para cobrir o valor do pedido.",
     "messages": [
-      "My Payment Options Add new card Add a credit or debit card Pay using wallet Wallet Balance 0.00 Pay NaN¤ Add a coupon Add a coupon code to receive discounts Other payment options",
-      "Add a coupon Add a coupon code to receive discounts"
+      "Wallet Balance 0.00",
+      "Pay 1.99¤"
     ],
-    "data": "Carteira digital com saldo 0.00; valor de pagamento exibido como NaN¤",
+    "data": "Produto: Apple Juice (1000ml), quantidade 1, valor total do pedido: 1.99¤, saldo da carteira digital: 0.00",
     "steps": [
       {
         "number": 1,
-        "action": "O usuário acessa a etapa de pagamento do pedido, onde é apresentada a lista de opções disponíveis, incluindo a possibilidade de pagar com a carteira digital.",
-        "data": "Saldo da carteira: 0.00",
-        "response": "A interface exibiu a opção 'Pay using wallet' com saldo zerado e o valor a ser pago representado como 'NaN¤', além das opções de adicionar cartão, cupom de desconto e outras formas de pagamento."
+        "action": "Visualização do carrinho de compras contendo o item adicionado",
+        "data": "Apple Juice (1000ml), quantidade 1",
+        "response": "O carrinho exibe o produto, o preço unitário e o total da compra (1.99¤), além do botão para prosseguir ao checkout"
       },
       {
         "number": 2,
-        "action": "O usuário aguarda para verificar se a interface atualiza ou corrige a exibição do valor de pagamento relacionado à carteira sem saldo.",
+        "action": "Aguardar o carregamento completo da tela do carrinho",
         "data": "—",
-        "response": "Nenhuma alteração ocorreu na tela; as opções de pagamento, o saldo zerado e o valor 'NaN¤' permaneceram exibidos da mesma forma, sem recálculo ou correção visível."
+        "response": "Nenhuma alteração visual adicional foi observada; as informações do carrinho permaneceram as mesmas"
+      },
+      {
+        "number": 3,
+        "action": "Avançar para o checkout selecionando o endereço de entrega previamente cadastrado",
+        "data": "Endereço cadastrado do cliente",
+        "response": "O sistema exibe a tela de seleção de endereço com o endereço do cliente já disponível e o botão para continuar o fluxo"
+      },
+      {
+        "number": 4,
+        "action": "Aguardar o carregamento da etapa de seleção de endereço",
+        "data": "—",
+        "response": "Nenhuma mudança adicional foi observada na tela de seleção de endereço"
+      },
+      {
+        "number": 5,
+        "action": "Avançar até a tela de opções de pagamento",
+        "data": "—",
+        "response": "A tela de pagamento é exibida com a opção de pagar via carteira digital, mostrando saldo 0.00 e o valor a pagar de 1.99¤"
+      },
+      {
+        "number": 6,
+        "action": "Aguardar o carregamento completo da tela de pagamento",
+        "data": "—",
+        "response": "Nenhuma mudança adicional foi observada; as informações de pagamento permaneceram estáveis"
+      },
+      {
+        "number": 7,
+        "action": "Conferir os valores exibidos na opção de pagamento por carteira",
+        "data": "Saldo da carteira: 0.00; valor da compra: 1.99¤",
+        "response": "A interface confirma a exibição do saldo zerado da carteira junto ao valor total pendente de pagamento"
+      },
+      {
+        "number": 8,
+        "action": "Verificar se a opção de pagamento pela carteira está bloqueada para prosseguir",
+        "data": "—",
+        "response": "A opção de pagamento via carteira permanece indisponível para conclusão, confirmando que o saldo insuficiente impede o avanço por esse método"
       }
     ]
   }

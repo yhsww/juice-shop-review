@@ -1,29 +1,38 @@
 {
   "scenario_id": "CEN-CHK-10",
-  "fingerprint": "8df628248078b0dfddc9d1ac36f44f1573c06eb972924fc83895f1522c19bcd4",
+  "fingerprint": "a1816cbd868f2b22e00f17a69f7c97965677d7b802e86391d2a85da709803441",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "prompt_version": "5",
+  "prompt_sha": "ff7a09f3ef3d81ce",
+  "generated_at": "2026-12-05T17:52:01+00:00",
   "content": {
-    "flow": "O cliente acessa a tela de resumo do pedido após já ter definido endereço de entrega, método de entrega e forma de pagamento. A página consolida essas informações em seções distintas, permitindo conferir os dados antes de finalizar a compra, sem que nenhuma alteração seja feita nesse momento.",
-    "precondition": "Cliente autenticado, com endereço de entrega, método de pagamento e itens de carrinho já vinculados ao pedido.",
-    "observed_result": "A tela de resumo do pedido exibiu de forma consolidada o endereço de entrega cadastrado (Cliente Teste, Rua Teste, 100, Fortaleza, CE, 60000000, Brazil, telefone 8599999999), o método de pagamento associado (cartão terminado em 0002, em nome de Cliente Teste) e o bloco de totais do pedido (Items, Delivery, Promotion e Total Price, todos em 0.00). O botão para finalizar e pagar o pedido ficou disponível na tela, assim como a indicação de pontos de bônus a serem obtidos. Nenhuma alteração foi realizada durante a conferência, apenas a visualização dos dados.",
+    "flow": "O cenário valida a etapa final de conferência do pedido no checkout, na qual o cliente revisa todas as informações consolidadas antes de efetivar a compra. A interação concentra-se em verificar se os dados de entrega, pagamento e os itens do carrinho estão corretamente refletidos na tela de resumo, permitindo ao cliente confirmar que tudo está correto antes do pagamento.",
+    "precondition": "Cliente autenticado, com um produto já adicionado ao carrinho e com endereço de entrega, forma de entrega e método de pagamento previamente definidos no fluxo de checkout.",
+    "observed_result": "A tela de resumo do pedido exibiu de forma consolidada o endereço de entrega completo, o telefone de contato, o método de pagamento (cartão terminado em 0002) e o item Apple Juice (1000ml) com quantidade 1. Os valores financeiros foram apresentados de forma coerente: total de itens 1.99¤, entrega 0.00¤, promoção 0.00¤ e preço total 1.99¤, além da indicação de que o pedido geraria 0 pontos de bônus. O botão para finalizar e pagar o pedido estava disponível na tela.",
     "messages": [
-      "Delivery Address Cliente Teste Rua Teste, 100, Fortaleza, CE, 60000000 Brazil Phone Number 8599999999",
-      "Payment Method Card ending in 0002 Card Holder\" Cliente Teste",
-      "Order Summary Items 0.00¤ Delivery 0.00¤ Promotion 0.00¤ Total Price 0.00¤",
+      "Delivery Address Cliente Teste Rua Teste, 100, Fortaleza, CE, 60000000 Brazil Phone Number 8599999999 Payment Method Card ending in 0002 Card Holder\" Cliente Teste",
       "You will gain 0 Bonus Points from this order!"
     ],
-    "data": "Endereço de entrega: Rua Teste, 100, Fortaleza, CE, 60000000, Brazil; telefone 8599999999; cartão terminado em 0002 em nome de Cliente Teste; carrinho sem itens monetizados (totais em 0.00).",
+    "data": "Produto: Apple Juice (1000ml), quantidade 1, valor unitário 1.99¤; endereço de entrega em Fortaleza, CE; telefone de contato; cartão de pagamento terminado em 0002.",
     "steps": [
       {
         "number": 1,
-        "action": "O cliente acessa a tela de resumo do pedido para conferir os dados consolidados antes da confirmação da compra.",
-        "data": "Nenhum dado adicional informado pelo cliente neste passo.",
-        "response": "A interface exibiu o endereço de entrega completo, o método de pagamento com cartão terminado em 0002, o resumo de valores do pedido (Items, Delivery, Promotion e Total Price, todos em 0.00) e o botão para finalizar e pagar o pedido."
+        "action": "O cliente acessou a tela de resumo do pedido durante o fluxo de checkout.",
+        "data": "Nenhum dado adicional informado nesta etapa.",
+        "response": "A interface exibiu o resumo completo do pedido, incluindo endereço de entrega, método de pagamento, o item Apple Juice (1000ml) com valor unitário 1.99¤ e os totais calculados (itens, entrega, promoção e total geral), além do botão para finalizar e pagar o pedido."
       },
       {
         "number": 2,
-        "action": "O cliente permanece na tela aguardando que todas as informações do resumo sejam carregadas e exibidas.",
-        "data": "Nenhum dado adicional informado.",
-        "response": "A tela manteve as informações já exibidas no passo anterior, sem alterações visuais, confirmando que o resumo do pedido permaneceu estável e consistente."
+        "action": "O cliente aguardou a estabilização da tela para garantir que todas as informações estivessem carregadas.",
+        "data": "Nenhum dado adicional informado nesta etapa.",
+        "response": "A tela manteve o mesmo conteúdo já exibido anteriormente, confirmando que os dados de entrega, pagamento e o resumo financeiro permaneceram estáveis e visíveis."
+      },
+      {
+        "number": 3,
+        "action": "O cliente conferiu visualmente se as informações essenciais do pedido estavam presentes na tela, como o resumo do pedido, o endereço cadastrado, o cartão de pagamento, o produto adicionado e o valor dos itens.",
+        "data": "Item esperado: Apple Juice (1000ml); endereço: Rua Teste, 100; pagamento: Card ending in 0002; valor dos itens: 1.99¤.",
+        "response": "Todos os elementos verificados estavam presentes e corretamente exibidos na tela, confirmando que o resumo do pedido refletia fielmente o endereço, o pagamento e o item selecionado pelo cliente."
       }
     ]
   }

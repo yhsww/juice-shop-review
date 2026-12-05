@@ -1,38 +1,49 @@
 {
   "scenario_id": "CEN-CAT-03",
-  "fingerprint": "0082674c940d173ba4cd1c5989eb563f88bfc81c1e621404eeccc4d670109207",
+  "fingerprint": "ab0e4fe95964376771a8467f87159de6426ba88b76d0de42f0bacb45b8060197",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "prompt_version": "5",
+  "prompt_sha": "ff7a09f3ef3d81ce",
+  "generated_at": "2026-12-05T17:50:51+00:00",
   "content": {
-    "flow": "O cliente utiliza o campo de busca do catálogo para localizar produtos pelo nome, digitando um termo e confirmando a pesquisa. A funcionalidade filtra a listagem completa de produtos, exibindo apenas os itens cujo nome corresponde ao termo informado.",
-    "precondition": "O catálogo de produtos está disponível e exibe a listagem completa de itens antes da realização da busca.",
-    "observed_result": "Após a confirmação da pesquisa, a listagem de produtos foi substituída: em vez dos 46 itens exibidos originalmente, a página passou a mostrar apenas 3 resultados relacionados ao termo pesquisado (Apple Juice, Apple Pomace e Pineapple Juice), com o título da seção alterado para indicar que se trata de um resultado de busca e a contagem de itens atualizada para refletir o novo total.",
+    "flow": "O cenário valida a busca de produtos pelo nome dentro do catálogo. Partindo da listagem completa de produtos, o usuário utiliza o campo de pesquisa para localizar itens relacionados ao termo informado, e a interface passa a exibir apenas os produtos correspondentes, deixando de apresentar os demais itens do catálogo geral.",
+    "precondition": "O catálogo de produtos está carregado e disponível para consulta, exibindo inicialmente a listagem completa de itens.",
+    "observed_result": "A listagem de produtos deixou de mostrar todos os itens do catálogo e passou a exibir somente os resultados relacionados ao termo pesquisado, totalizando 3 produtos (Apple Juice, Apple Pomace e Pineapple Juice). O título da página também foi atualizado para indicar que se trata de um resultado de busca, e produtos sem relação com o termo, como Banana Juice, não aparecem mais na tela.",
     "messages": [
       "Search Results - Apple"
     ],
-    "data": "Termo de busca: Apple",
+    "data": "Termo pesquisado: Apple",
     "steps": [
       {
         "number": 1,
-        "action": "O cliente acessa a página de busca do catálogo, que inicialmente apresenta a listagem completa de produtos disponíveis.",
+        "action": "O usuário acessa a página inicial do catálogo, onde todos os produtos disponíveis são exibidos.",
         "data": "",
-        "response": "A interface carrega a lista geral 'All Products', exibindo 46 itens no total, incluindo produtos como Apple Juice, Banana Juice e Carrot Juice."
+        "response": "A página carrega a listagem completa de produtos, incluindo itens como Apple Juice, Banana Juice, Carrot Juice e Fruit Press, entre outros."
       },
       {
         "number": 2,
-        "action": "O cliente digita o termo de busca no campo de pesquisa.",
+        "action": "O usuário digita o termo de busca no campo de pesquisa do catálogo.",
         "data": "Apple",
-        "response": "O campo recebe o texto digitado; a listagem de produtos na tela ainda corresponde ao catálogo completo, sem filtragem aplicada neste momento."
+        "response": "O campo de pesquisa recebe o texto digitado, mas a listagem de produtos ainda não é filtrada, permanecendo com todos os itens visíveis."
       },
       {
         "number": 3,
-        "action": "O cliente confirma a pesquisa pressionando Enter.",
+        "action": "O usuário confirma a pesquisa pressionando Enter.",
         "data": "",
-        "response": "A página é atualizada para exibir os resultados da busca: o título passa a ser 'Search Results - Apple' e a listagem é reduzida a 3 produtos (Apple Juice, Apple Pomace e Pineapple Juice), com a contagem indicando 1–3 de 3 itens."
+        "response": "A interface atualiza a página para exibir apenas os resultados relacionados ao termo buscado, apresentando o título 'Search Results - Apple' e uma lista reduzida com 3 produtos."
       },
       {
         "number": 4,
-        "action": "O cliente aguarda a estabilização da interface após a aplicação do filtro de busca.",
+        "action": "O usuário aguarda a estabilização da tela após a busca.",
         "data": "",
-        "response": "A tela permanece estável, mantendo os 3 resultados filtrados sem novas alterações visuais."
+        "response": "A listagem permanece exibindo os mesmos 3 resultados filtrados, sem novas alterações visuais."
+      },
+      {
+        "number": 5,
+        "action": "O usuário verifica se os resultados exibidos correspondem ao termo pesquisado.",
+        "data": "",
+        "response": "A tela confirma a presença de 'Apple Juice' e 'Apple Pomace' entre os resultados, enquanto produtos sem relação com o termo, como 'Banana Juice', não constam na listagem filtrada."
       }
     ]
   }

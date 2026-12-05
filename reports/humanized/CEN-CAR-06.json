@@ -1,32 +1,50 @@
 {
   "scenario_id": "CEN-CAR-06",
-  "fingerprint": "86194ddd60719961ee3ee33a02525285d1a1af79fe47b4a8eeb4c3d13a2faa8a",
+  "fingerprint": "3906408e6e846fec539f21eaa6e0e5375f21bf64231425ed685d50e40953e976",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "prompt_version": "5",
+  "prompt_sha": "ff7a09f3ef3d81ce",
+  "generated_at": "2026-12-05T17:50:14+00:00",
   "content": {
-    "flow": "A partir da tela do carrinho contendo um item, o cliente removeu o produto listado utilizando o controle de exclusão disponível na linha do item, com o objetivo de esvaziar completamente a seleção antes de finalizar a compra.",
-    "precondition": "O carrinho possuía um item cadastrado: Apple Juice (1000ml), quantidade 1, com preço unitário de 1.99¤ e preço total de 1.99¤.",
-    "observed_result": "Após a remoção, o item Apple Juice (1000ml) deixou de aparecer na listagem do carrinho, o contador de itens no ícone do carrinho mudou de 1 para 0, e o valor de 'Total Price' passou de 1.99¤ para 0¤. A área de itens do carrinho ficou vazia, mantendo apenas o resumo com preço total zerado e a indicação de 0 Bonus Points, confirmando que o carrinho foi esvaziado.",
+    "flow": "O cenário valida a remoção de todos os itens do carrinho de compras. Partindo de um carrinho com um produto já inserido, o usuário aciona a remoção do item e a interface atualiza o estado da cesta, refletindo a ausência de produtos e a zeragem do valor total.",
+    "precondition": "O carrinho de compras contém um produto previamente adicionado (Apple Juice 1000ml, quantidade 1, valor unitário 1.99¤).",
+    "observed_result": "Após a remoção, o produto Apple Juice deixou de ser listado na cesta, o contador de itens do ícone do carrinho passou de 1 para 0 e o valor total exibido foi atualizado para 0¤, confirmando que o carrinho ficou vazio.",
     "messages": [
-      "Placed Apple Juice (1000ml) into basket."
+      "Placed Apple Juice (1000ml) into basket.",
+      "You will gain 0 Bonus Points from this order!"
     ],
-    "data": "Produto: Apple Juice (1000ml); quantidade: 1; preço unitário: 1.99¤.",
+    "data": "Produto: Apple Juice (1000ml); Quantidade: 1; Valor unitário: 1.99¤",
     "steps": [
       {
         "number": 1,
-        "action": "O usuário acessou a tela do carrinho de compras, onde o item previamente adicionado estava listado.",
-        "data": "Apple Juice (1000ml), quantidade 1, 1.99¤",
-        "response": "A página exibiu o carrinho com o produto Apple Juice (1000ml), quantidade 1 e preço total de 1.99¤."
+        "action": "Usuário acessa a tela do carrinho de compras",
+        "data": "Apple Juice (1000ml)",
+        "response": "A cesta exibe o produto Apple Juice (1000ml) com quantidade 1 e valor total de 1.99¤"
       },
       {
         "number": 2,
-        "action": "O usuário acionou o controle de remoção do item listado no carrinho.",
-        "data": "",
-        "response": "O contador de itens no ícone do carrinho mudou de 1 para 0 e o valor total exibido passou a ser 0¤, indicando que o item foi removido da lista."
+        "action": "Usuário confere a presença do produto Apple Juice na listagem do carrinho",
+        "data": "Apple Juice (1000ml)",
+        "response": "O item permanece visível na cesta, mantendo o valor total de 1.99¤"
       },
       {
         "number": 3,
-        "action": "O usuário aguardou a atualização completa da interface após a remoção.",
-        "data": "",
-        "response": "A área de produtos do carrinho ficou vazia, permanecendo visível apenas o resumo com 'Total Price: 0¤' e a mensagem de pontos de bônus zerados, confirmando o estado de carrinho vazio."
+        "action": "Usuário aciona a remoção do item do carrinho",
+        "data": "Apple Juice (1000ml)",
+        "response": "O produto é removido da listagem, o contador de itens do carrinho muda para 0 e o valor total passa a exibir 0¤"
+      },
+      {
+        "number": 4,
+        "action": "Usuário aguarda a atualização completa da tela do carrinho",
+        "data": "Nenhum dado adicional",
+        "response": "A interface mantém o estado atualizado, exibindo a cesta vazia e o total em 0¤"
+      },
+      {
+        "number": 5,
+        "action": "Usuário confere que o valor total é 0¤ e que o produto Apple Juice não é mais exibido",
+        "data": "Apple Juice (1000ml)",
+        "response": "A cesta é exibida sem nenhum produto listado e com o total confirmado em 0¤"
       }
     ]
   }

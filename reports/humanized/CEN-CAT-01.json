@@ -1,26 +1,38 @@
 {
   "scenario_id": "CEN-CAT-01",
-  "fingerprint": "a67ce1e1c2d0d985c03e0b9596b2aff92ebaaad188a914f1679d71aca81e671b",
+  "fingerprint": "c1e8a969f22e09518a78dbc691968b5d61e19a217cdfc5312f3a32283621d3a7",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "prompt_version": "5",
+  "prompt_sha": "ff7a09f3ef3d81ce",
+  "generated_at": "2026-12-05T17:50:41+00:00",
   "content": {
-    "flow": "O cliente acessa a página inicial da loja para verificar se o catálogo de produtos está disponível para navegação. A interface carrega apresentando a listagem de itens com seus respectivos preços, confirmando que a vitrine de produtos está operacional e pronta para consulta.",
-    "precondition": "A aplicação Juice Shop está em execução e acessível, sem produtos previamente adicionados à cesta.",
-    "observed_result": "A página inicial carregou exibindo a lista completa de produtos disponíveis, cada um com nome, preço e opção de adicionar à cesta. O cabeçalho exibe o contador da cesta zerado, o seletor de idioma definido como inglês e a paginação indicando 16 itens exibidos de um total de 46 produtos cadastrados no catálogo.",
+    "flow": "O cenário valida que, ao acessar a página inicial da aplicação, o catálogo de produtos é carregado e disponibilizado para o cliente. A navegação inicial resulta na exibição da lista de produtos com seus respectivos preços e opções de adição ao carrinho, confirmando que a vitrine da loja está operacional logo na entrada do sistema.",
+    "precondition": "A aplicação Juice Shop está em execução e acessível, sem necessidade de autenticação ou dados previamente cadastrados.",
+    "observed_result": "Após o carregamento da página inicial, a listagem completa de produtos passou a ser exibida, cada um com nome, preço e botão de adicionar ao carrinho. O indicador do carrinho permaneceu zerado, e a interface apresentou paginação indicando 16 de 46 itens disponíveis. Também foi observada uma notificação transitória informando a alteração do idioma da interface para inglês.",
     "messages": [
-      "Language has been changed to English"
+      "Language has been changed to English Force page reload",
+      "Click for more information"
     ],
-    "data": "Nenhum dado de entrada foi utilizado; a verificação ocorreu apenas pela navegação até a rota inicial.",
+    "data": "Nenhum dado de entrada foi utilizado nesta verificação.",
     "steps": [
       {
         "number": 1,
-        "action": "O usuário acessa a página inicial da loja para visualizar o catálogo de produtos.",
-        "data": "Rota inicial (/#/)",
-        "response": "A interface carregou a vitrine completa de produtos, exibindo itens como Apple Juice, Banana Juice, Carrot Juice e Lemon Juice, cada um com preço visível e botão para adicionar à cesta. O rodapé da listagem mostrou a indicação de paginação '1 – 16 of 46', confirmando a disponibilidade do catálogo."
+        "action": "O usuário acessou a página inicial da loja para verificar a disponibilidade do catálogo de produtos.",
+        "data": "Página inicial (rota raiz)",
+        "response": "A interface carregou o aviso de cookies e exibiu a listagem inicial de produtos, incluindo itens como Apple Juice, Banana Juice e Berry Juice, cada um com preço e opção de adicionar ao carrinho, além do indicador de carrinho vazio."
       },
       {
         "number": 2,
-        "action": "O usuário aguarda a estabilização da tela para confirmar que o catálogo permanece carregado corretamente.",
-        "data": "Não se aplica",
-        "response": "A listagem de produtos manteve-se estável, sem alterações na quantidade de itens exibidos nem no estado da cesta, reforçando que o catálogo continuou disponível após o carregamento inicial."
+        "action": "O usuário aguardou a estabilização da interface para confirmar que o catálogo permanecia carregado corretamente.",
+        "data": "",
+        "response": "A listagem de produtos manteve-se exibida sem alterações estruturais, confirmando que o carregamento inicial da página foi concluído e estável."
+      },
+      {
+        "number": 3,
+        "action": "O usuário conferiu se a seção 'All Products' e o item 'Apple Juice (1000ml)' estavam visíveis na página.",
+        "data": "Produto de referência: Apple Juice (1000ml)",
+        "response": "A interface confirmou a presença da seção de produtos e do item verificado, exibindo também uma mensagem transitória informando que o idioma foi alterado para inglês, além da listagem completa com paginação indicando 16 de 46 produtos disponíveis."
       }
     ]
   }

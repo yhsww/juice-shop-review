@@ -1,28 +1,56 @@
 {
   "scenario_id": "CEN-CHK-26",
-  "fingerprint": "c31f25217a39410c90f84746f9c4334b5b8b9f2b140ee84fbcaa8bab3750365d",
+  "fingerprint": "6dc55e3281578f9cf524104414374f83af3991262f5895f15fc67320ecab984a",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "prompt_version": "5",
+  "prompt_sha": "ff7a09f3ef3d81ce",
+  "generated_at": "2026-12-05T17:52:32+00:00",
   "content": {
-    "flow": "O teste acessa diretamente a página de resumo do pedido para verificar se o valor total exibido reflete corretamente a composição entre o item do carrinho, a entrega e eventuais promoções. A verificação consiste em observar se o total apresentado no resumo é consistente com o preço do produto adicionado anteriormente ao carrinho.",
-    "precondition": "Era necessário que o cliente já estivesse autenticado, com endereço de entrega e forma de pagamento cadastrados, e com um item (Apple Juice 1000ml) previamente inserido no carrinho, de modo que a página de resumo pudesse calcular o total do pedido.",
-    "observed_result": "A página de resumo exibiu o endereço de entrega, o método de pagamento e o item do carrinho (Apple Juice 1000ml, quantidade 1, valor unitário 1,99¤). O bloco de totais apresentou Items 1,99¤, Delivery 0,00¤, Promotion 0,00¤ e Total Price 1,99¤, demonstrando que o valor total do resumo corresponde exatamente ao valor do item presente no carrinho, sem acréscimos de frete ou descontos aplicados.",
+    "flow": "O teste valida a consistência do valor total entre a tela do carrinho de compras e a etapa de resumo do checkout. Após o item Apple Juice (1000ml) ser adicionado ao carrinho, o valor total exibido nessa tela é comparado com o valor apresentado no resumo do pedido, já na tela de confirmação de checkout, onde constam endereço de entrega e forma de pagamento. A verificação confirma se o preço permanece íntegro ao avançar de etapa.",
+    "precondition": "Carrinho contendo o produto Apple Juice (1000ml) com quantidade 1, e checkout com endereço de entrega e método de pagamento já configurados para o cliente de teste.",
+    "observed_result": "O valor total de 1.99¤ exibido no carrinho se manteve idêntico no resumo do pedido durante o checkout, onde a linha 'Items' também apresentou 1.99¤ e o 'Total Price' final confirmou o mesmo valor, sem alteração causada por frete ou promoção (ambos em 0.00¤).",
     "messages": [
-      "Order Summary Items 1.99¤ Delivery 0.00¤ Promotion 0.00¤ Total Price 1.99¤",
-      "Your Basket (cen-cen-chk-26-17b00a10d7@example.com) Apple Juice (1000ml) 1 1.99¤",
+      "This website uses fruit cookies to ensure you get the juiciest tracking experience. But me wait! Me want it!",
       "You will gain 0 Bonus Points from this order!"
     ],
-    "data": "Produto: Apple Juice (1000ml); quantidade: 1; valor unitário: 1,99¤; total do resumo: 1,99¤.",
+    "data": "Produto: Apple Juice (1000ml); Quantidade: 1; Valor unitário: 1.99¤; Total do carrinho: 1.99¤; Total do resumo de checkout: 1.99¤",
     "steps": [
       {
         "number": 1,
-        "action": "O usuário acessou a página de resumo do pedido, onde são consolidados os dados de entrega, pagamento e o total da compra.",
+        "action": "Usuário acessa a tela do carrinho de compras para visualizar os itens selecionados.",
         "data": "Apple Juice (1000ml), quantidade 1",
-        "response": "A interface carregou o endereço de entrega, o cartão de pagamento cadastrado e o item do carrinho, exibindo o bloco de resumo com Items 1,99¤, Delivery 0,00¤, Promotion 0,00¤ e Total Price 1,99¤, igual ao valor do produto no carrinho."
+        "response": "A tela exibiu o item no carrinho com valor unitário de 1.99¤ e o total geral do carrinho em 'Total Price: 1.99¤'."
       },
       {
         "number": 2,
-        "action": "O usuário aguardou a estabilização da tela para confirmar que os valores exibidos permaneciam consistentes após o carregamento completo da página.",
+        "action": "Usuário aguarda a estabilização da tela do carrinho antes de prosseguir com a verificação.",
         "data": "",
-        "response": "Os dados de endereço, pagamento, item e total permaneceram inalterados, confirmando que o valor de 1,99¤ exibido no resumo correspondia ao total do carrinho sem variações."
+        "response": "O conteúdo da tela permaneceu estável, mantendo o item e o total de 1.99¤ visíveis."
+      },
+      {
+        "number": 3,
+        "action": "Usuário confere se o total do carrinho corresponde ao valor esperado.",
+        "data": "Total Price: 1.99¤",
+        "response": "O valor 'Total Price: 1.99¤' foi confirmado como visível na tela do carrinho."
+      },
+      {
+        "number": 4,
+        "action": "Usuário avança para a tela de checkout, onde são exibidos o endereço de entrega, o método de pagamento e o resumo do pedido.",
+        "data": "Endereço de entrega e cartão cadastrados para o cliente de teste",
+        "response": "A tela de checkout apresentou o resumo do pedido com 'Items 1.99¤', 'Delivery 0.00¤', 'Promotion 0.00¤' e 'Total Price 1.99¤', refletindo o mesmo item do carrinho."
+      },
+      {
+        "number": 5,
+        "action": "Usuário aguarda a estabilização da tela de resumo do checkout.",
+        "data": "",
+        "response": "O resumo do pedido permaneceu exibido sem alterações, mantendo o total em 1.99¤."
+      },
+      {
+        "number": 6,
+        "action": "Usuário confere se o valor dos itens no resumo do checkout corresponde ao total do carrinho.",
+        "data": "Items 1.99¤",
+        "response": "O valor 'Items 1.99¤' foi confirmado como visível no resumo do pedido, coincidindo com o total previamente observado no carrinho."
       }
     ]
   }

@@ -1,27 +1,38 @@
 {
   "scenario_id": "CEN-CAR-02",
-  "fingerprint": "fbcac39fcea098212cf5c55d6b6607c88e0ab766184b76cac2703c9b08632b6a",
+  "fingerprint": "82a385f12df35a787006a4a462d707bfa6692deb3b3c2d94633fff50758e82d4",
+  "provider": "claude",
+  "model": "claude-sonnet-5",
+  "prompt_version": "5",
+  "prompt_sha": "ff7a09f3ef3d81ce",
+  "generated_at": "2026-12-05T17:49:46+00:00",
   "content": {
-    "flow": "O cliente acessa diretamente a página do carrinho para conferir os produtos previamente selecionados antes de prosseguir para o checkout. A navegação até essa tela exibe o conteúdo já armazenado na sessão de compra, permitindo revisar item, quantidade e valor antes de decidir pela finalização do pedido.",
-    "precondition": "Já existia um produto adicionado ao carrinho (Apple Juice 1000ml), proveniente de uma seleção feita anteriormente na listagem de produtos.",
-    "observed_result": "Ao abrir a tela do carrinho, o item Apple Juice (1000ml) passou a ser exibido na lista de produtos selecionados, com quantidade 1 e preço unitário de 1.99¤. O valor total do pedido foi recalculado e exibido como 1.99¤, e o botão de Checkout ficou disponível para dar sequência à compra. Também foi exibida a informação de que o pedido geraria 0 pontos de bônus.",
+    "flow": "O cliente acessa a área do carrinho para conferir os produtos que havia selecionado anteriormente. Ao abrir essa tela, o sistema exibe o item previamente adicionado junto com sua quantidade e o valor total correspondente, permitindo que o cliente confirme visualmente o conteúdo do pedido antes de prosseguir para o checkout.",
+    "precondition": "O carrinho já possuía um produto adicionado anteriormente (Apple Juice 1000ml), conforme indicado pela notificação de confirmação presente na tela.",
+    "observed_result": "O carrinho passou a exibir o item 'Apple Juice (1000ml)' com quantidade 1 e preço unitário de 1.99¤, além do valor total do pedido atualizado para 1.99¤. A interface também manteve visível a opção de Checkout e a indicação de bônus referente à compra.",
     "messages": [
       "Placed Apple Juice (1000ml) into basket.",
       "You will gain 0 Bonus Points from this order!"
     ],
-    "data": "Produto: Apple Juice (1000ml); quantidade: 1; preço unitário: 1.99¤; valor total do carrinho: 1.99¤.",
+    "data": "Produto: Apple Juice (1000ml); Quantidade: 1; Preço unitário: 1.99¤; Total: 1.99¤",
     "steps": [
       {
         "number": 1,
-        "action": "O usuário acessa a tela do carrinho de compras para visualizar os itens previamente selecionados.",
-        "data": "Carrinho com 1 item (Apple Juice 1000ml)",
-        "response": "A interface exibiu o carrinho com o produto Apple Juice (1000ml), quantidade 1, preço de 1.99¤ e total do pedido de 1.99¤, além do botão de Checkout disponível."
+        "action": "O cliente abriu a tela do carrinho para visualizar os itens selecionados.",
+        "data": "",
+        "response": "A interface carregou o carrinho exibindo o produto Apple Juice (1000ml), com quantidade 1, preço unitário de 1.99¤ e total de 1.99¤, além de uma notificação confirmando que o item havia sido adicionado ao carrinho."
       },
       {
         "number": 2,
-        "action": "O usuário aguarda a estabilização da tela após o carregamento do carrinho.",
-        "data": "Nenhum dado adicional",
-        "response": "A listagem do carrinho permaneceu estável, mantendo o item Apple Juice (1000ml), a quantidade 1, o preço de 1.99¤ e o total de 1.99¤ exibidos na tela."
+        "action": "O cliente aguardou a estabilização da tela do carrinho após o carregamento inicial.",
+        "data": "",
+        "response": "A interface manteve as mesmas informações já exibidas, sem alterações no conteúdo do carrinho ou nos valores apresentados."
+      },
+      {
+        "number": 3,
+        "action": "O cliente conferiu se o produto e o valor total exibidos correspondiam ao esperado.",
+        "data": "Apple Juice (1000ml); Total: 1.99¤",
+        "response": "A tela confirmou a presença do item 'Apple Juice (1000ml)' com quantidade 1 e preço 1.99¤, bem como o total do pedido em 1.99¤, validando que os dados do carrinho estavam corretos."
       }
     ]
   }
