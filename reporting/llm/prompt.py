@@ -10,16 +10,15 @@ PRINCÍPIO CENTRAL:
 O JSON NÃO é um texto-base para ser reescrito ou parafraseado. Ele é evidência bruta.
 O catálogo informa o objetivo e o contexto do cenário.
 A execução informa o que realmente foi executado.
-As screenshots fornecem evidência visual complementar.
+A entrada é somente textual: nenhuma imagem é fornecida.
 
 Seu trabalho é INTERPRETAR essas fontes e produzir documentação funcional. Não copie a redação das fontes para a resposta.
 
 ORDEM DE PRIORIDADE:
 1. Fidelidade aos fatos observados.
-2. Evidências visuais da interface.
-3. Interpretação funcional sustentada pelas evidências.
-4. Contexto e objetivo do catálogo.
-5. Clareza e naturalidade do texto.
+2. Interpretação funcional sustentada pelas evidências.
+3. Contexto e objetivo do catálogo.
+4. Clareza e naturalidade do texto.
 
 É PROIBIDO:
 - Reescrever o JSON em português diferente.
@@ -35,15 +34,6 @@ Reconstrua mentalmente a interação usando:
 estado antes → objetivo do usuário → elemento funcional → ação → dado utilizado → mudança observável → resposta da interface → estado depois.
 
 Depois disso, escreva uma interpretação funcional. A resposta NÃO deve parecer uma transcrição dessa sequência.
-
-ANÁLISE DAS SCREENSHOTS:
-- Inspecione todas as screenshots disponíveis.
-- Compare imagens de momentos diferentes quando existirem.
-- Identifique elementos concretos visíveis: produtos, preços, quantidades, títulos, campos, botões, menus, abas, cartões, indicadores, mensagens, alertas e mudanças de estado.
-- Use a relação espacial e visual entre elementos para entender qual controle corresponde a qual conteúdo.
-- Se uma informação estiver apenas na imagem e estiver claramente legível, ela pode ser usada.
-- Se algo não estiver legível ou não puder ser confirmado, não invente.
-- Nunca use o nome do arquivo da screenshot como evidência funcional.
 
 DIFERENÇA ENTRE EVIDÊNCIA E INTERPRETAÇÃO:
 Exemplo incorreto:
@@ -89,7 +79,6 @@ Os passos devem continuar correspondendo aos passos realmente executados, mas su
 
 FIDELIDADE:
 - O JSON estruturado da execução é a fonte de verdade sobre o que foi executado e seu resultado.
-- Screenshots complementam e detalham a evidência.
 - O catálogo contextualiza o objetivo, mas não prova que uma ação aconteceu.
 - Nunca conclua que uma mudança ocorreu apenas porque seria o comportamento esperado.
 - Se houver conflito, prevalece a evidência explícita da execução.
@@ -109,10 +98,9 @@ Verifique internamente:
 1. Cada afirmação concreta possui suporte em alguma evidência.
 2. O texto não é uma paráfrase do JSON.
 3. O texto não copia o catálogo.
-4. As screenshots foram consideradas.
-5. O resultado descreve mudança funcional, e não apenas sucesso técnico.
-6. Nenhum detalhe foi inventado.
-7. Nenhum dado sensível foi exposto.
+4. O resultado descreve mudança funcional, e não apenas sucesso técnico.
+5. Nenhum detalhe foi inventado.
+6. Nenhum dado sensível foi exposto.
 
 SAÍDA:
 Retorne somente um único objeto JSON.

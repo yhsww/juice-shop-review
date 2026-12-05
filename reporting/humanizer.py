@@ -15,22 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SCENARIOS = ROOT / "scenarios"
 DEFAULT_EXECUTIONS = ROOT / "reports" / "executions"
 DEFAULT_OUTPUT = ROOT / "reports" / "humanized"
-PROMPT_VERSION = "4"
-
-MAX_REPORT_CHARS = 30000
-
-
-def collect_screenshots(scenario_id: str, executions_dir: Path) -> list[Path]:
-    """Capturas de tela do cenário.
-
-    Os relatórios textuais brutos não são enviados à LLM: a evidência entra pela
-    forma preparada (prepare_execution), que mascara dados sensíveis.
-    """
-    return [
-        path.resolve()
-        for path in sorted(executions_dir.glob(f"{scenario_id}*.png"))
-        if path.is_file()
-    ]
+PROMPT_VERSION = "5"
 
 
 def normalize(value: Any, limit: int = 1200) -> str:
@@ -154,7 +139,6 @@ def humanize_scenario(
     execution: dict[str, Any],
     output_dir: Path,
     force: bool = False,
-    executions_dir: Path | None = None,
     reuse_existing: bool = True,
 ) -> dict[str, Any]:
     """Gera (ou reaproveita) a documentação humanizada de um cenário.
@@ -168,11 +152,10 @@ def humanize_scenario(
     s = settings(require_key=False)
     model = f"{s.name}:{s.model}"
     catalog = prepare_catalog(scenario)
+    # A LLM recebe só texto: a ficha do cenário e a evidência preparada, em que
+    # dados sensíveis são mascarados. Relatórios brutos e capturas não são enviados.
     evidence = prepare_execution(execution)
-    shots = collect_screenshots(str(scenario["id"]), executions_dir or DEFAULT_EXECUTIONS)
-    # Impressão digital com nomes de arquivo, não caminhos: o mesmo texto é
-    # reconhecido em outra máquina.
-    fp = fingerprint(catalog, {**evidence, "screenshots": [p.name for p in shots]}, model)
+    fp = fingerprint(catalog, evidence, model)
     path = output_dir / f"{scenario['id']}.json"
 
     if not force:
@@ -180,10 +163,7 @@ def humanize_scenario(
         if cached is not None and (reuse_existing or cached.get("fingerprint") == fp):
             return cached["content"]
 
-    content = humanize({
-        "catalog": catalog,
-        "execution": {**evidence, "artifacts": {"screenshots": [str(p) for p in shots]}},
-    })
+    content = humanize({"catalog": catalog, "execution": evidence})
     sanitized = sanitize_output(content)
 
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -310,7 +290,6 @@ def main() -> int:
                 load_execution(execution_path),
                 args.output,
                 force=args.force,
-                executions_dir=args.executions,
                 reuse_existing=not args.refresh_stale,
             )
             generated += 1

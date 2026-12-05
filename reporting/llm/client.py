@@ -2,11 +2,12 @@
 
 Todos os provedores passam pelo mesmo fluxo: o mesmo prompt de sistema, a mesma
 entrada, o mesmo schema, a mesma validação e a mesma política de repetição.
-Só o transporte muda (SDK da Anthropic ou API compatível com a OpenAI).
+A entrada é somente texto: nenhum provedor recebe imagens. O que muda de um
+provedor para outro é só a configuração e o protocolo (Anthropic ou compatível
+com a OpenAI).
 """
 from __future__ import annotations
 
-import base64
 import json
 import os
 import re
@@ -36,28 +37,28 @@ TIMEOUT_SECONDS = 180
 DEFAULT_PROVIDER = "claude"
 
 # provedor: (variável da chave, variável da URL, URL padrão,
-#            variável do modelo, modelo padrão, aceita imagens na requisição)
-PROVIDERS: dict[str, tuple[str, str, str, str, str, bool]] = {
+#            variável do modelo, modelo padrão, protocolo da API)
+PROVIDERS: dict[str, tuple[str, str, str, str, str, str]] = {
     "claude": (
         "ANTHROPIC_API_KEY", "ANTHROPIC_API_BASE_URL", "https://api.anthropic.com",
-        "CLAUDE_LLM_MODEL", "claude-sonnet-5-5", False,
+        "CLAUDE_LLM_MODEL", "claude-sonnet-5-5", "anthropic",
     ),
     "gemini": (
         "GEMINI_API_KEY", "GEMINI_API_BASE_URL",
         "https://generativelanguage.googleapis.com/v1beta/openai/",
-        "GEMINI_LLM_MODEL", "gemini-3.5-flash-lite", True,
+        "GEMINI_LLM_MODEL", "gemini-3.5-flash-lite", "openai",
     ),
     "openai": (
         "OPENAI_API_KEY", "OPENAI_API_BASE_URL", "https://api.openai.com/v1",
-        "OPENAI_LLM_MODEL", "gpt-6.2-sol", False,
+        "OPENAI_LLM_MODEL", "gpt-6.2-sol", "openai",
     ),
     "kimi": (
         "KIMI_API_KEY", "KIMI_API_BASE_URL", "https://api.moonshot.ai/v1",
-        "KIMI_LLM_MODEL", "kimi-k3.1-pro", False,
+        "KIMI_LLM_MODEL", "kimi-k3.1-pro", "openai",
     ),
     "groq": (
         "GROQ_API_KEY", "GROQ_API_BASE_URL", "https://api.groq.com/openai/v1",
-        "GROQ_LLM_MODEL", "openai/gpt-oss-120b", False,
+        "GROQ_LLM_MODEL", "openai/gpt-oss-120b", "openai",
     ),
 }
 
@@ -65,13 +66,6 @@ _FALLBACK_INSTRUCTION = (
     "RETORNE SOMENTE UM OBJETO JSON VÁLIDO, seguindo exatamente este schema, "
     "sem Markdown e sem texto fora do JSON:\n"
     + json.dumps(HUMANIZER_SCHEMA, ensure_ascii=False)
-)
-
-# Acrescentada ao prompt de sistema quando a requisição não leva imagens, para
-# que as instruções sobre screenshots não contradigam a entrada real.
-_TEXT_ONLY_NOTE = (
-    "\n\nNOTA DE TRANSPORTE: nesta requisição não há imagens anexadas. "
-    "As instruções sobre screenshots não se aplicam; use somente as evidências textuais."
 )
 
 
@@ -85,7 +79,7 @@ class ProviderSettings:
     model: str
     base_url: str
     api_key: str
-    supports_images: bool
+    protocol: str
 
 
 def settings(require_key: bool = True) -> ProviderSettings:
@@ -100,7 +94,7 @@ def settings(require_key: bool = True) -> ProviderSettings:
             f"REPORTING_LLM_PROVIDER inválido: {provider}. "
             f"Use: {', '.join(sorted(PROVIDERS))}."
         )
-    key_var, url_var, url_default, model_var, model_default, images = PROVIDERS[provider]
+    key_var, url_var, url_default, model_var, model_default, protocol = PROVIDERS[provider]
     api_key = os.getenv(key_var, "").strip()
     if require_key and not api_key:
         raise LLMHumanizerError(f"{key_var} não configurada.")
@@ -109,7 +103,7 @@ def settings(require_key: bool = True) -> ProviderSettings:
         model=os.getenv(model_var, model_default).strip(),
         base_url=os.getenv(url_var, url_default).strip(),
         api_key=api_key,
-        supports_images=images,
+        protocol=protocol,
     )
 
 
@@ -126,10 +120,9 @@ def humanize(payload: dict[str, Any]) -> dict[str, Any]:
 def run(payload: dict[str, Any], s: ProviderSettings) -> dict[str, Any]:
     """Fluxo comum: schema estruturado; se a resposta não for JSON válido,
     uma nova tentativa com o schema escrito no texto."""
-    with_images = s.supports_images and bool(screenshot_paths(payload))
     raw = ""
     for use_schema, extra in ((True, ""), (False, _FALLBACK_INSTRUCTION)):
-        raw = _send(s, payload, use_schema=use_schema, extra=extra, with_images=with_images)
+        raw = _send(s, payload, use_schema=use_schema, extra=extra)
         result = _parse_and_validate(raw)
         if result is not None:
             return result
@@ -139,74 +132,36 @@ def run(payload: dict[str, Any], s: ProviderSettings) -> dict[str, Any]:
     )
 
 
-def _send(
-    s: ProviderSettings,
-    payload: dict[str, Any],
-    *,
-    use_schema: bool,
-    extra: str,
-    with_images: bool,
-) -> str:
-    text = _build_input(payload, with_images)
+def _send(s: ProviderSettings, payload: dict[str, Any], *, use_schema: bool, extra: str) -> str:
+    text = _build_input(payload)
     if extra:
         text = f"{text}\n\n{extra}"
-    system = HUMANIZER_SYSTEM_PROMPT if with_images else HUMANIZER_SYSTEM_PROMPT + _TEXT_ONLY_NOTE
-    if s.name == "claude":
-        return _request_claude(
-            api_key=s.api_key,
-            base_url=s.base_url,
-            model=s.model,
-            system=system,
-            user_content=text,
-            use_schema=use_schema,
-        )
-    return _request_openai_compatible(
-        payload=payload,
-        provider=s.name,
+    request = _request_anthropic if s.protocol == "anthropic" else _request_openai_compatible
+    return request(
         api_key=s.api_key,
         base_url=s.base_url,
         model=s.model,
-        use_schema=use_schema,
+        system=HUMANIZER_SYSTEM_PROMPT,
         user_content=text,
-        system=system,
-        with_images=with_images,
+        use_schema=use_schema,
     )
-
-
-def _humanize_openai_compatible(
-    payload: dict[str, Any],
-    provider: str,
-    api_key: str,
-    base_url: str,
-    model: str,
-) -> dict[str, Any]:
-    """Atalho para o fluxo comum com um provedor compatível com a OpenAI, sem imagens."""
-    s = ProviderSettings(
-        name=provider, model=model, base_url=base_url, api_key=api_key, supports_images=False
-    )
-    return run(payload, s)
 
 
 def _request_openai_compatible(
     *,
-    payload: dict[str, Any],
-    provider: str,
     api_key: str,
     base_url: str,
     model: str,
-    use_schema: bool,
+    system: str,
     user_content: str,
-    system: str = HUMANIZER_SYSTEM_PROMPT,
-    with_images: bool = False,
+    use_schema: bool,
 ) -> str:
-    del provider  # o transporte é o mesmo; o nome serve só para o registro de erro
     client = OpenAI(api_key=api_key, base_url=base_url, max_retries=MAX_RETRIES, timeout=TIMEOUT_SECONDS)
-    user: Any = _build_multimodal_content(payload, user_content) if with_images else user_content
     kwargs: dict[str, Any] = {
         "model": model,
         "messages": [
             {"role": "system", "content": system},
-            {"role": "user", "content": user},
+            {"role": "user", "content": user_content},
         ],
         "max_tokens": MAX_OUTPUT_TOKENS,
     }
@@ -223,7 +178,7 @@ def _request_openai_compatible(
     return (response.choices[0].message.content or "").strip()
 
 
-def _request_claude(
+def _request_anthropic(
     *,
     api_key: str,
     base_url: str,
@@ -251,12 +206,9 @@ def _request_claude(
         # Structured Outputs: a API restringe a saída ao schema.
         kwargs["output_config"] = {"format": {"type": "json_schema", "schema": HUMANIZER_SCHEMA}}
     response = client.messages.create(**kwargs)
-    text = "\n".join(
+    return "\n".join(
         block.text for block in response.content if getattr(block, "type", None) == "text"
     ).strip()
-    if not text:
-        raise LLMHumanizerError(f"Claude ({model}) retornou conteúdo vazio.")
-    return text
 
 
 def _provider_error(s: ProviderSettings, exc: Exception) -> LLMHumanizerError:
@@ -287,15 +239,7 @@ def _provider_error(s: ProviderSettings, exc: Exception) -> LLMHumanizerError:
     )
 
 
-def _build_input(payload: dict[str, Any], with_images: bool = False) -> str:
-    # Os caminhos das capturas não vão ao texto: são dados da máquina local.
-    execution = {key: value for key, value in payload["execution"].items() if key != "artifacts"}
-    images_note = (
-        "As capturas de tela estão anexadas a esta mensagem: use-as para identificar "
-        "elementos visíveis e confirmar mudanças de estado."
-        if with_images
-        else "Nenhuma captura de tela foi anexada a esta requisição: use somente as evidências textuais abaixo."
-    )
+def _build_input(payload: dict[str, Any]) -> str:
     return "\n".join(
         [
             "Transforme as evidências abaixo em documentação funcional.",
@@ -304,30 +248,12 @@ def _build_input(payload: dict[str, Any], with_images: bool = False) -> str:
             json.dumps(payload["catalog"], ensure_ascii=False, indent=2),
             "",
             "EVIDÊNCIAS DA EXECUÇÃO:",
-            json.dumps(execution, ensure_ascii=False, indent=2),
+            json.dumps(payload["execution"], ensure_ascii=False, indent=2),
             "",
             "IMPORTANTE:",
-            images_note,
-            "A execução estruturada continua sendo a fonte da verdade.",
+            "A execução estruturada é a fonte da verdade.",
         ]
     )
-
-
-def screenshot_paths(payload: dict[str, Any]) -> list[str]:
-    artifacts = payload.get("execution", {}).get("artifacts", {})
-    shots = artifacts.get("screenshots", []) if isinstance(artifacts, dict) else []
-    return [str(shot) for shot in shots if Path(str(shot)).is_file()]
-
-
-def _build_multimodal_content(payload: dict[str, Any], text_content: str) -> list[dict[str, Any]]:
-    content: list[dict[str, Any]] = [{"type": "text", "text": text_content}]
-    for shot in screenshot_paths(payload):
-        try:
-            encoded = base64.b64encode(Path(shot).read_bytes()).decode("ascii")
-        except OSError:
-            continue
-        content.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{encoded}"}})
-    return content
 
 
 def _parse_and_validate(raw: str) -> dict[str, Any] | None:
