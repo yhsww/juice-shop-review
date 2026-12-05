@@ -371,7 +371,7 @@ Estrutura de cada cenário: Ficha de Ambiente, Guia de Domínio, Ficha de Cenár
 
 `ASSERT_TEXT` confere o texto visível naquele momento (`contains` e `not_contains`, opcionalmente em um trecho indicado por `target.css`), ao contrário do critério final, que considera todos os passos.
 
-**Versão do catálogo `catalogo-v1`:** 140/140 cenários aprovados (Juice Shop v20.3.0, 2026-11-28); os 140 textos foram gerados pelo identificador `claude-sonnet-5`, só com texto (catálogo e evidência), sem imagens: 121 com o prompt versão 4 e, em 2026-12-05, os 19 cenários reexecutados com a versão 5.
+**Versão do catálogo `catalogo-v1`:** 140/140 cenários aprovados (Juice Shop v20.3.0, 2026-11-28 e 2026-12-05); os 140 textos foram gerados pelo identificador `claude-sonnet-5`, só com texto (catálogo e evidência), sem imagens: 121 com o prompt versão 4 e 19 com a versão 5.
 
 Rastreabilidade:
 
