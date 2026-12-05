@@ -18,6 +18,8 @@ def btn(name, exact=False): return {"type": "CLICK", "target": {"role": "button"
 def txt(t): return {"type": "CLICK", "target": {"text": t, "exact": False}}
 def radio(n): return {"type": "CLICK", "target": {"role": "radio", "name": n, "exact": False}}
 def press(label, key): return {"type": "PRESS", "target": {"label": label, "exact": False}, "key": key}
+def check(css="body", contains=(), absent=()):
+    return {"type": "ASSERT_TEXT", "target": {"css": css}, "contains": list(contains), "not_contains": list(absent)}
 def dis(name): return {"type": "ASSERT_DISABLED", "target": {"role": "button", "name": name, "exact": False}}
 
 LOGIN_DISABLED = {"type": "ASSERT_DISABLED", "target": {"role": "button", "name": "Login", "exact": True}}
@@ -318,7 +320,7 @@ cen("CEN-CAR-13", "CAR", "Carrinho anônimo e login em seguida", "Alternativo �
     "Sem sessão ativa.", "Apple Juice; conta do cenário.",
     "Sim.", "O cliente espera não perder o que escolheu antes de entrar.",
     "O sistema deve definir o que acontece com o carrinho anônimo após a autenticação.",
-    [nav("/#/"), btn("Add to Basket"), wait(800), nav("/#/basket"), wait(500)] + register("${UNIQUE_EMAIL}") + login("${UNIQUE_EMAIL}", "Teste@12345") + [nav("/#/basket"), wait(800)],
+    [nav("/#/"), btn("Add to Basket"), wait(800), nav("/#/basket"), wait(500), check("app-basket", ["(anonymous)", "Apple Juice (1000ml) 1"])] + register("${UNIQUE_EMAIL}") + login("${UNIQUE_EMAIL}", "Teste@12345") + [nav("/#/basket"), wait(800), check("app-basket", ["(cen-", "Apple Juice (1000ml) 1"], ["(anonymous)"])],
     {"text_contains": ["Your Basket"]},
     note="Registrar se o Apple Juice anônimo aparece no carrinho do cliente após o login.")
 
@@ -401,10 +403,12 @@ cen("CEN-CHK-38", "CHK", "Pular etapas: abrir resumo do pedido direto", "Alterna
 
 cen("CEN-CHK-39", "CHK", "Pagar com carteira digital sem saldo", "Alternativo — saldo insuficiente", "CEN-CHK-09", A_CLI, CLI,
     "Na etapa de pagamento, escolher a carteira (Wallet) com saldo 0 e tentar avançar.",
-    "Cliente autenticado (conta nova, saldo 0); método de entrega selecionado.", "—",
+    "Cliente autenticado (conta nova, saldo 0); produto no carrinho; método de entrega selecionado.", "—",
     "Sim.", "Não se paga com saldo inexistente.",
     "O sistema deve impedir pagamento pela carteira sem saldo suficiente.",
-    [nav("/#/payment/shop"), wait(800)],
+    [nav("/#/basket"), wait(800), btn("Checkout"), wait(800), nav("/#/payment/shop"), wait(800),
+     check("app-payment", ["Wallet Balance 0.00", "Pay 1.99¤"]),
+     {"type": "ASSERT_DISABLED", "target": {"css": "app-payment button:has-text('Pay 1.99')"}}],
     {"text_contains": ["Pay using wallet", "Wallet Balance"]},
     note="Registrar se a opção de carteira aparece desabilitada ou se o avanço falha com mensagem.")
 
@@ -436,7 +440,8 @@ cen("CEN-CHK-43", "CHK", "Opções de pagamento em criptomoeda", "Incoerente com
     "Cliente autenticado; etapa de pagamento acessível; seção 'Other payment options' disponível.", "—",
     "Não.", "Doações e loja de camisetas não fazem parte da compra de sucos; registrar sem clicar.",
     "(Registrar como elementos fora do domínio.)",
-    [nav("/#/payment/shop"), txt("Other payment options"), wait(500)],
+    [nav("/#/payment/shop"), check("app-payment", ["Other payment options"], ["Merchandise"]), txt("Other payment options"), wait(500),
+     check("app-payment", ["Donations", "Merchandise", "Spreadshirt"])],
     {"text_contains": ["Other payment options"]},
     scope="Em escopo só para registro; seguir links externos já está coberto em CEN-CHK-13/14.")
 
@@ -565,6 +570,9 @@ cen("CEN-ADM-08", "ADM", "Gerenciar produtos e pedidos como administrador", "Lac
     note="Hipótese: a gestão de estoque/preço e de pedidos fica em /#/accounting, para outro perfil (contabilidade). Registrar a resposta; não tentar obter outra conta.")
 
 # ---------------------------------------------------------------------------
+for s in S:
+    if s["id"] in ("CEN-CAR-13", "CEN-CHK-39", "CEN-CHK-43"):
+        s["execution_status"] = "PASSED — 2026-12-05, Juice Shop v20.3.0"
 ids = [s["id"] for s in S]
 assert len(ids) == len(set(ids)), "IDs duplicados"
 CATALOG.write_text(
@@ -582,6 +590,7 @@ def describe(a):
         "CLICK": (f"Clicar em '{alvo}'", ""),
         "CLICK_ALL": (f"Clicar em todos os '{alvo}'", ""),
         "PRESS": (f"Pressionar {a.get('key')} em '{alvo}'", ""),
+        "ASSERT_TEXT": ("Conferir o texto da tela", "; ".join(a.get("contains", []) + [f"sem {t}" for t in a.get("not_contains", [])])),
         "ASSERT_DISABLED": (f"Verificar que '{alvo}' está desabilitado", ""),
         "ASSERT_ENABLED": (f"Verificar que '{alvo}' está habilitado", ""),
         "WAIT": (None, None),

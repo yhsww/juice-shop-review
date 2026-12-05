@@ -1878,6 +1878,17 @@
           "milliseconds": 500
         },
         {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-basket"
+          },
+          "contains": [
+            "(anonymous)",
+            "Apple Juice (1000ml) 1"
+          ],
+          "not_contains": []
+        },
+        {
           "type": "NAVIGATE",
           "route": "/#/register"
         },
@@ -1972,6 +1983,19 @@
         {
           "type": "WAIT",
           "milliseconds": 800
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-basket"
+          },
+          "contains": [
+            "(cen-",
+            "Apple Juice (1000ml) 1"
+          ],
+          "not_contains": [
+            "(anonymous)"
+          ]
         }
       ],
       "expected": {
@@ -1981,7 +2005,7 @@
       },
       "expected_confidence": "confirmado",
       "scope": "Em escopo",
-      "execution_status": "PASSED — 2026-11-28, Juice Shop v20.3.0",
+      "execution_status": "PASSED — 2026-12-05, Juice Shop v20.3.0",
       "note": "Registrar se o Apple Juice anônimo aparece no carrinho do cliente após o login."
     },
     {
@@ -2931,7 +2955,7 @@
       "auth": "customer",
       "actor": "Cliente autenticado",
       "flow": "Na etapa de pagamento, escolher a carteira (Wallet) com saldo 0 e tentar avançar.",
-      "precondition": "Cliente autenticado (conta nova, saldo 0); método de entrega selecionado.",
+      "precondition": "Cliente autenticado (conta nova, saldo 0); produto no carrinho; método de entrega selecionado.",
       "data": "—",
       "coherent": "Sim.",
       "justification": "Não se paga com saldo inexistente.",
@@ -2939,11 +2963,48 @@
       "actions": [
         {
           "type": "NAVIGATE",
+          "route": "/#/basket"
+        },
+        {
+          "type": "WAIT",
+          "milliseconds": 800
+        },
+        {
+          "type": "CLICK",
+          "target": {
+            "role": "button",
+            "name": "Checkout",
+            "exact": false
+          }
+        },
+        {
+          "type": "WAIT",
+          "milliseconds": 800
+        },
+        {
+          "type": "NAVIGATE",
           "route": "/#/payment/shop"
         },
         {
           "type": "WAIT",
           "milliseconds": 800
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-payment"
+          },
+          "contains": [
+            "Wallet Balance 0.00",
+            "Pay 1.99¤"
+          ],
+          "not_contains": []
+        },
+        {
+          "type": "ASSERT_DISABLED",
+          "target": {
+            "css": "app-payment button:has-text('Pay 1.99')"
+          }
         }
       ],
       "expected": {
@@ -2954,7 +3015,7 @@
       },
       "expected_confidence": "confirmado",
       "scope": "Em escopo",
-      "execution_status": "PASSED — 2026-11-28, Juice Shop v20.3.0",
+      "execution_status": "PASSED — 2026-12-05, Juice Shop v20.3.0",
       "note": "Registrar se a opção de carteira aparece desabilitada ou se o avanço falha com mensagem."
     },
     {
@@ -3180,6 +3241,18 @@
           "route": "/#/payment/shop"
         },
         {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-payment"
+          },
+          "contains": [
+            "Other payment options"
+          ],
+          "not_contains": [
+            "Merchandise"
+          ]
+        },
+        {
           "type": "CLICK",
           "target": {
             "text": "Other payment options",
@@ -3189,6 +3262,18 @@
         {
           "type": "WAIT",
           "milliseconds": 500
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-payment"
+          },
+          "contains": [
+            "Donations",
+            "Merchandise",
+            "Spreadshirt"
+          ],
+          "not_contains": []
         }
       ],
       "expected": {
@@ -3198,7 +3283,7 @@
       },
       "expected_confidence": "confirmado",
       "scope": "Em escopo só para registro; seguir links externos já está coberto em CEN-CHK-13/14.",
-      "execution_status": "PASSED — 2026-11-28, Juice Shop v20.3.0",
+      "execution_status": "PASSED — 2026-12-05, Juice Shop v20.3.0",
       "note": ""
     },
     {

@@ -854,7 +854,7 @@ Gerado por `tools/gerar_cenarios_alternativos.py`. Os campos de resultado observ
 | Justificativa | O cliente espera não perder o que escolheu antes de entrar. |
 | Requisito candidato (opcional) | O sistema deve definir o que acontece com o carrinho anônimo após a autenticação. |
 | Escopo | Em escopo |
-| Status de execução | PASSED — 2026-11-28, Juice Shop v20.3.0 |
+| Status de execução | PASSED — 2026-12-05, Juice Shop v20.3.0 |
 
 > Observação: Registrar se o Apple Juice anônimo aparece no carrinho do cliente após o login.
 
@@ -863,18 +863,20 @@ Gerado por `tools/gerar_cenarios_alternativos.py`. Os campos de resultado observ
 | 1 | Abrir a rota /#/ |  | _preencher_ |
 | 2 | Clicar em 'Add to Basket' |  | _preencher_ |
 | 3 | Abrir a rota /#/basket |  | _preencher_ |
-| 4 | Abrir a rota /#/register |  | _preencher_ |
-| 5 | Preencher 'Email address' | ${UNIQUE_EMAIL} | _preencher_ |
-| 6 | Preencher 'Password' | Teste@12345 | _preencher_ |
-| 7 | Preencher 'Repeat Password' | Teste@12345 | _preencher_ |
-| 8 | Selecionar em 'Security Question' | Your favorite book? | _preencher_ |
-| 9 | Preencher 'Answer' | resposta-teste | _preencher_ |
-| 10 | Clicar em 'Register' |  | _preencher_ |
-| 11 | Abrir a rota /#/login |  | _preencher_ |
-| 12 | Preencher 'Email' | ${UNIQUE_EMAIL} | _preencher_ |
-| 13 | Preencher 'Password' | Teste@12345 | _preencher_ |
-| 14 | Clicar em 'Login' |  | _preencher_ |
-| 15 | Abrir a rota /#/basket |  | _preencher_ |
+| 4 | Conferir o texto da tela | (anonymous); Apple Juice (1000ml) 1 | _preencher_ |
+| 5 | Abrir a rota /#/register |  | _preencher_ |
+| 6 | Preencher 'Email address' | ${UNIQUE_EMAIL} | _preencher_ |
+| 7 | Preencher 'Password' | Teste@12345 | _preencher_ |
+| 8 | Preencher 'Repeat Password' | Teste@12345 | _preencher_ |
+| 9 | Selecionar em 'Security Question' | Your favorite book? | _preencher_ |
+| 10 | Preencher 'Answer' | resposta-teste | _preencher_ |
+| 11 | Clicar em 'Register' |  | _preencher_ |
+| 12 | Abrir a rota /#/login |  | _preencher_ |
+| 13 | Preencher 'Email' | ${UNIQUE_EMAIL} | _preencher_ |
+| 14 | Preencher 'Password' | Teste@12345 | _preencher_ |
+| 15 | Clicar em 'Login' |  | _preencher_ |
+| 16 | Abrir a rota /#/basket |  | _preencher_ |
+| 17 | Conferir o texto da tela | (cen-; Apple Juice (1000ml) 1; sem (anonymous) | _preencher_ |
 
 ### CEN-CAR-14 — Checkout com carrinho anônimo
 
@@ -1255,7 +1257,7 @@ Gerado por `tools/gerar_cenarios_alternativos.py`. Os campos de resultado observ
 | Ator | Cliente autenticado |
 | Fluxo | Alternativo — saldo insuficiente |
 | Cenário de origem | CEN-CHK-09 |
-| Pré-condição (estado inicial) | Cliente autenticado (conta nova, saldo 0); método de entrega selecionado. |
+| Pré-condição (estado inicial) | Cliente autenticado (conta nova, saldo 0); produto no carrinho; método de entrega selecionado. |
 | Resultado esperado (critério verificável) | texto contém `Pay using wallet`; texto contém `Wallet Balance` — confiança: **confirmado** |
 | Resultado observado (mudança de estado) | _preencher na execução_ |
 | Mensagens exibidas ao usuário | _preencher na execução_ |
@@ -1264,13 +1266,17 @@ Gerado por `tools/gerar_cenarios_alternativos.py`. Os campos de resultado observ
 | Justificativa | Não se paga com saldo inexistente. |
 | Requisito candidato (opcional) | O sistema deve impedir pagamento pela carteira sem saldo suficiente. |
 | Escopo | Em escopo |
-| Status de execução | PASSED — 2026-11-28, Juice Shop v20.3.0 |
+| Status de execução | PASSED — 2026-12-05, Juice Shop v20.3.0 |
 
 > Observação: Registrar se a opção de carteira aparece desabilitada ou se o avanço falha com mensagem.
 
 | # | Ação do usuário | Dados informados | Resposta da interface |
 |---|---|---|---|
-| 1 | Abrir a rota /#/payment/shop |  | _preencher_ |
+| 1 | Abrir a rota /#/basket |  | _preencher_ |
+| 2 | Clicar em 'Checkout' |  | _preencher_ |
+| 3 | Abrir a rota /#/payment/shop |  | _preencher_ |
+| 4 | Conferir o texto da tela | Wallet Balance 0.00; Pay 1.99¤ | _preencher_ |
+| 5 | Verificar que 'app-payment button:has-text('Pay 1.99')' está desabilitado |  | _preencher_ |
 
 ### CEN-CHK-40 — Acessar pagamento sem login
 
@@ -1382,12 +1388,14 @@ Gerado por `tools/gerar_cenarios_alternativos.py`. Os campos de resultado observ
 | Justificativa | Doações e loja de camisetas não fazem parte da compra de sucos; registrar sem clicar. |
 | Requisito candidato (opcional) | (Registrar como elementos fora do domínio.) |
 | Escopo | Em escopo só para registro; seguir links externos já está coberto em CEN-CHK-13/14. |
-| Status de execução | PASSED — 2026-11-28, Juice Shop v20.3.0 |
+| Status de execução | PASSED — 2026-12-05, Juice Shop v20.3.0 |
 
 | # | Ação do usuário | Dados informados | Resposta da interface |
 |---|---|---|---|
 | 1 | Abrir a rota /#/payment/shop |  | _preencher_ |
-| 2 | Clicar em 'Other payment options' |  | _preencher_ |
+| 2 | Conferir o texto da tela | Other payment options; sem Merchandise | _preencher_ |
+| 3 | Clicar em 'Other payment options' |  | _preencher_ |
+| 4 | Conferir o texto da tela | Donations; Merchandise; Spreadshirt | _preencher_ |
 
 ### CEN-CHK-44 — Assinatura 'Deluxe Membership'
 

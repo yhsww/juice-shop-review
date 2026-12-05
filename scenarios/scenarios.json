@@ -125,6 +125,16 @@
           "route": "/#/"
         },
         {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "button[aria-label='Show the shopping cart']"
+          },
+          "contains": [
+            "Your Basket 0"
+          ],
+          "not_contains": []
+        },
+        {
           "type": "CLICK",
           "target": {
             "role": "button",
@@ -134,6 +144,16 @@
         {
           "type": "WAIT",
           "milliseconds": 500
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "button[aria-label='Show the shopping cart']"
+          },
+          "contains": [
+            "Your Basket 1"
+          ],
+          "not_contains": []
         }
       ],
       "expected": {
@@ -161,6 +181,17 @@
         {
           "type": "WAIT",
           "milliseconds": 500
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-basket"
+          },
+          "contains": [
+            "Apple Juice (1000ml) 1 1.99¤",
+            "Total Price: 1.99¤"
+          ],
+          "not_contains": []
         }
       ],
       "expected": {
@@ -186,16 +217,35 @@
           "route": "/#/basket"
         },
         {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-basket"
+          },
+          "contains": [
+            "Apple Juice (1000ml) 1 1.99¤"
+          ],
+          "not_contains": []
+        },
+        {
           "type": "CLICK",
           "target": {
-            "role": "button",
-            "name": "Increase quantity",
-            "exact": false
+            "css": "app-basket mat-row button:has(.fa-plus-square)"
           }
         },
         {
           "type": "WAIT",
           "milliseconds": 700
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-basket"
+          },
+          "contains": [
+            "Apple Juice (1000ml) 2 1.99¤",
+            "Total Price: 3.98¤"
+          ],
+          "not_contains": []
         }
       ],
       "expected": {
@@ -248,6 +298,16 @@
           "route": "/#/basket"
         },
         {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-basket"
+          },
+          "contains": [
+            "Apple Juice"
+          ],
+          "not_contains": []
+        },
+        {
           "type": "CLICK",
           "target": {
             "role": "button",
@@ -258,6 +318,18 @@
         {
           "type": "WAIT",
           "milliseconds": 700
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-basket"
+          },
+          "contains": [
+            "Total Price: 0¤"
+          ],
+          "not_contains": [
+            "Apple Juice"
+          ]
         }
       ],
       "expected": {
@@ -283,6 +355,16 @@
           "route": "/#/basket"
         },
         {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-basket"
+          },
+          "contains": [
+            "Apple Juice"
+          ],
+          "not_contains": []
+        },
+        {
           "type": "CLICK_ALL",
           "target": {
             "role": "button",
@@ -294,6 +376,18 @@
         {
           "type": "WAIT",
           "milliseconds": 700
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-basket"
+          },
+          "contains": [
+            "Total Price: 0¤"
+          ],
+          "not_contains": [
+            "Apple Juice"
+          ]
         }
       ],
       "expected": {
@@ -340,6 +434,16 @@
         {
           "type": "WAIT",
           "milliseconds": 500
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-basket"
+          },
+          "contains": [
+            "Apple Juice (1000ml) 1 1.99¤"
+          ],
+          "not_contains": []
         }
       ],
       "expected": {
@@ -367,6 +471,17 @@
         {
           "type": "WAIT",
           "milliseconds": 500
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-search-result"
+          },
+          "contains": [
+            "All Products",
+            "Apple Juice (1000ml) 1.99¤"
+          ],
+          "not_contains": []
         }
       ],
       "expected": {
@@ -443,6 +558,19 @@
         {
           "type": "WAIT",
           "milliseconds": 1000
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-search-result"
+          },
+          "contains": [
+            "Search Results - Apple",
+            "Apple Juice (1000ml) 1.99¤"
+          ],
+          "not_contains": [
+            "Banana Juice"
+          ]
         }
       ],
       "expected": {
@@ -486,6 +614,19 @@
         {
           "type": "WAIT",
           "milliseconds": 1000
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-search-result"
+          },
+          "contains": [
+            "Search Results - Appl",
+            "Apple Juice (1000ml) 1.99¤"
+          ],
+          "not_contains": [
+            "Banana Juice"
+          ]
         }
       ],
       "expected": {
@@ -671,6 +812,18 @@
         {
           "type": "WAIT",
           "milliseconds": 700
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-search-result"
+          },
+          "contains": [
+            "17 – "
+          ],
+          "not_contains": [
+            "Apple Juice (1000ml) 1.99¤"
+          ]
         }
       ],
       "expected": {
@@ -706,6 +859,41 @@
         {
           "type": "WAIT",
           "milliseconds": 700
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-search-result"
+          },
+          "contains": [
+            "17 – "
+          ],
+          "not_contains": [
+            "Apple Juice (1000ml) 1.99¤"
+          ]
+        },
+        {
+          "type": "CLICK",
+          "target": {
+            "role": "button",
+            "name": "Previous",
+            "exact": false
+          }
+        },
+        {
+          "type": "WAIT",
+          "milliseconds": 700
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-search-result"
+          },
+          "contains": [
+            "1 – 16 of",
+            "Apple Juice (1000ml) 1.99¤"
+          ],
+          "not_contains": []
         }
       ],
       "expected": {
@@ -733,6 +921,16 @@
         {
           "type": "WAIT",
           "milliseconds": 700
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-search-result"
+          },
+          "contains": [
+            "Apple Juice (1000ml) 1.99¤"
+          ],
+          "not_contains": []
         }
       ],
       "expected": {
@@ -1417,13 +1615,29 @@
         {
           "type": "CLICK",
           "target": {
-            "text": "0002",
+            "role": "radio",
+            "name": "0002",
             "exact": false
           }
         },
         {
           "type": "WAIT",
           "milliseconds": 300
+        },
+        {
+          "type": "ASSERT_SELECTED",
+          "target": {
+            "role": "radio",
+            "name": "0002",
+            "exact": false
+          }
+        },
+        {
+          "type": "ASSERT_ENABLED",
+          "target": {
+            "role": "button",
+            "name": "Proceed to review"
+          }
         }
       ],
       "expected": {
@@ -1483,7 +1697,7 @@
       "name": "Conferir resumo do pedido",
       "actor": "Cliente",
       "flow": "Visualizar os dados consolidados antes da confirmação.",
-      "precondition": "Cliente autenticado; pedido com endereço, entrega e pagamento definidos.",
+      "precondition": "Cliente autenticado; produto no carrinho; pedido com endereço, entrega e pagamento definidos.",
       "data": "Nenhum dado adicional.",
       "coherent": "Sim.",
       "justification": "O resumo permite validar a compra antes da confirmação.",
@@ -1496,6 +1710,20 @@
         {
           "type": "WAIT",
           "milliseconds": 700
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-order-summary"
+          },
+          "contains": [
+            "Order Summary",
+            "Rua Teste, 100",
+            "Card ending in 0002",
+            "Apple Juice (1000ml)",
+            "Items 1.99¤"
+          ],
+          "not_contains": []
         }
       ],
       "expected": {
@@ -1554,6 +1782,18 @@
           "route": "/#/payment/shop"
         },
         {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-payment"
+          },
+          "contains": [
+            "Other payment options"
+          ],
+          "not_contains": [
+            "Merchandise"
+          ]
+        },
+        {
           "type": "CLICK",
           "target": {
             "text": "Other payment options"
@@ -1562,6 +1802,17 @@
         {
           "type": "WAIT",
           "milliseconds": 300
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-payment"
+          },
+          "contains": [
+            "Donations",
+            "Merchandise"
+          ],
+          "not_contains": []
         }
       ],
       "expected": {
@@ -2898,11 +3149,39 @@
       "actions": [
         {
           "type": "NAVIGATE",
+          "route": "/#/basket"
+        },
+        {
+          "type": "WAIT",
+          "milliseconds": 700
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-basket"
+          },
+          "contains": [
+            "Total Price: 1.99¤"
+          ],
+          "not_contains": []
+        },
+        {
+          "type": "NAVIGATE",
           "route": "/#/order-summary"
         },
         {
           "type": "WAIT",
           "milliseconds": 700
+        },
+        {
+          "type": "ASSERT_TEXT",
+          "target": {
+            "css": "app-order-summary"
+          },
+          "contains": [
+            "Items 1.99¤"
+          ],
+          "not_contains": []
         }
       ],
       "expected": {

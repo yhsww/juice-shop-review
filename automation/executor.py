@@ -26,6 +26,35 @@ class ActionResult:
     state_after: UIState | None = None
 
 
+def text_mismatch(page_text: str, contains: list[str], not_contains: list[str]) -> str:
+    """Diferenças entre o texto da tela e o esperado; vazio quando confere."""
+    shown = _norm_text(page_text)
+    problems = [f"texto ausente: '{item}'" for item in contains if _norm_text(item) not in shown]
+    problems += [f"texto presente: '{item}'" for item in not_contains if _norm_text(item) in shown]
+    return "; ".join(problems)
+
+
+async def _assert_text(page: Page, action: dict, timeout_s: float = 6.0) -> None:
+    """Confere o texto visível agora, na página ou no trecho indicado por `target.css`.
+
+    Diferente do critério final, não considera o que apareceu em passos
+    anteriores: só vale o que está na tela neste momento.
+    """
+    css = (action.get("target") or {}).get("css") or "body"
+    deadline = monotonic() + timeout_s
+    while True:
+        try:
+            shown = await page.locator(css).first.inner_text(timeout=500)
+            problem = text_mismatch(shown, action.get("contains", []), action.get("not_contains", []))
+        except PlaywrightTimeoutError:
+            problem = f"área não encontrada: {css}"
+        if not problem:
+            return
+        if monotonic() >= deadline:
+            raise AssertionError(problem)
+        await page.wait_for_timeout(150)
+
+
 def _user_action(action: dict) -> str:
     explicit = action.get("user_action")
     if explicit:
@@ -34,6 +63,10 @@ def _user_action(action: dict) -> str:
     kind = action["type"].upper()
     target = action.get("target", {})
     name = target.get("name") or target.get("label") or target.get("text") or ""
+    if kind == "ASSERT_TEXT":
+        parts = [f'"{item}" aparece' for item in action.get("contains", [])]
+        parts += [f'"{item}" não aparece' for item in action.get("not_contains", [])]
+        return "Conferir que " + "; ".join(parts)
     if kind == "NAVIGATE":
         return f"Abrir a rota {action.get('route', '')}".strip()
     if kind == "CLICK":
@@ -1466,6 +1499,8 @@ async def execute(page: Page, action: dict) -> ActionResult:
 
                 if not checked:
                     raise AssertionError("O controle deveria estar selecionado.")
+        elif kind == "ASSERT_TEXT":
+            await _assert_text(page, action)
         elif kind == "WAIT":
             await page.wait_for_timeout(int(action.get("milliseconds", 500)))
         else:
