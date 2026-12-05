@@ -1,7 +1,6 @@
 """Gera o catálogo de cenários complementares (alternativos) no formato do repositório
 juice-shop-execution e as fichas em Markdown no template da Etapa 1 (AMBOLS)."""
 import json
-import sys
 from pathlib import Path
 
 # Uso: python tools/gerar_cenarios_alternativos.py
@@ -20,7 +19,6 @@ def txt(t): return {"type": "CLICK", "target": {"text": t, "exact": False}}
 def radio(n): return {"type": "CLICK", "target": {"role": "radio", "name": n, "exact": False}}
 def press(label, key): return {"type": "PRESS", "target": {"label": label, "exact": False}, "key": key}
 def dis(name): return {"type": "ASSERT_DISABLED", "target": {"role": "button", "name": name, "exact": False}}
-def ena(name): return {"type": "ASSERT_ENABLED", "target": {"role": "button", "name": name, "exact": False}}
 
 LOGIN_DISABLED = {"type": "ASSERT_DISABLED", "target": {"role": "button", "name": "Login", "exact": True}}
 

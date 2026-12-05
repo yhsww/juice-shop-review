@@ -4,7 +4,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from reporting.templates import DOMAIN_SHEET, SCENARIO_SHEET
+from reporting.templates import SCENARIO_SHEET
 
 
 def _safe(value: object) -> str:

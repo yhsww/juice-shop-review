@@ -1,6 +1,6 @@
 # Origem do ambiente Juice Shop
 
-Este projeto incorpora somente a configuração de execução local (Docker Compose, scripts de setup e documentação operacional) do repositório:
+Este projeto incorpora somente a configuração de execução local (Docker Compose e documentação operacional) do repositório:
 
 - Repositório: https://github.com/yhsww/juice-shop
 - Branch de origem: `main`

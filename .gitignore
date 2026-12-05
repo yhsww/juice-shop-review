@@ -6,9 +6,8 @@ __pycache__/
 
 # Generated execution artifacts are intentionally versioned:
 # - reports/executions: JSON/MD/HAR execution evidence and screenshots
-# - reports/humanized: LLM/deterministic humanized JSON
+# - reports/humanized: textos gerados pela LLM
 # - reports/docx: final DOCX reports
-# - screenshots: legacy location, if used
 
 # Arquivos temporários do Microsoft Word
 ~$*.docx

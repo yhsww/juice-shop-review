@@ -141,7 +141,3 @@ def validate(
         return False, "; ".join(failed)
 
     return True, "Todos os critérios observáveis foram atendidos."
-
-
-def normalize_message(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip()

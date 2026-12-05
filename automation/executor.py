@@ -1,12 +1,11 @@
 from __future__ import annotations
 
-import asyncio
 from dataclasses import dataclass
 from time import monotonic
 
 from playwright.async_api import Page, TimeoutError as PlaywrightTimeoutError
 
-from automation.locator import first_visible, resolve
+from automation.locator import resolve
 from automation.observer import UIState, describe_change, meaningful_change, observe, wait_for_stable_ui
 from config.settings import settings
 
