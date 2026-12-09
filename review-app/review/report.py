@@ -67,7 +67,6 @@ def _active_evaluations() -> dict[str, dict[str, Evaluation]]:
 def _stats(rows) -> dict:
     pairs = [(r["a"].verdict, r["b"].verdict) for r in rows if r["a"] and r["b"]]
     share = metrics.agreement(pairs)
-    kappa = metrics.cohen_kappa(pairs, VERDICTS)
     final = Counter(r["final"] for r in rows if r["final"])
     return {
         "total": len(rows),
@@ -76,8 +75,6 @@ def _stats(rows) -> dict:
         "diverge": sum(1 for r in rows if r["state"] == "divergem"),
         "diverge_decided": sum(1 for r in rows if r["state"] == "divergem" and r["decision"]),
         "agreement": None if share is None else round(100 * share),
-        "kappa": kappa,
-        "kappa_label": metrics.kappa_label(kappa),
         "final_done": sum(final.values()),
         "pending": len(rows) - sum(final.values()),
         "final": [(v, LABELS[v], final.get(v, 0)) for v in VERDICTS],

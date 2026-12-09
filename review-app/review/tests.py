@@ -720,15 +720,11 @@ class ChatTests(TestCase):
 
 
 class MetricsTests(TestCase):
-    def test_cohen_kappa_matches_reference_example(self):
+    def test_agreement_matches_reference_example(self):
         from . import metrics
-        # Exemplo clássico: 20 sim/sim, 5 sim/não, 10 não/sim, 15 não/não → κ = 0,40
+        # 20 sim/sim, 5 sim/não, 10 não/sim, 15 não/não → 70% de concordância
         pairs = [("s", "s")] * 20 + [("s", "n")] * 5 + [("n", "s")] * 10 + [("n", "n")] * 15
-        self.assertAlmostEqual(metrics.cohen_kappa(pairs, ["s", "n"]), 0.40, places=2)
         self.assertAlmostEqual(metrics.agreement(pairs), 0.70)
-        self.assertEqual(metrics.kappa_label(0.40), "razoável")
-        self.assertIsNone(metrics.cohen_kappa([], ["s"]))
-        self.assertIsNone(metrics.cohen_kappa([("s", "s")], ["s", "n"]))  # pₑ = 1
 
     def test_confusion_matrix(self):
         from . import metrics
@@ -744,7 +740,7 @@ class MetricsTests(TestCase):
             self.client.post(reverse("scenario_detail", args=[SCENARIO]), {"verdict": verdict})
         self.client.force_login(mod)
         page = self.client.get(reverse("moderator_dashboards")).content.decode()
-        self.assertIn("Kappa de Cohen", page)
+        self.assertNotIn("Kappa", page)
         scenarios_page = self.client.get(reverse("moderator_dashboards_section", args=["cenarios"])).content.decode()
         self.assertEqual(self.client.get(reverse("moderator_dashboards_section", args=["nada"])).status_code, 404)
         self.assertIn("0%", page)  # 1 par, vereditos diferentes

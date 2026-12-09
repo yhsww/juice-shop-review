@@ -31,7 +31,7 @@ Este projeto é um desdobramento de [juice-shop-execution](https://github.com/yh
 - Comparação lado a lado, com notas por passo.
 - Pedidos de revisão e conversa separada com cada avaliador.
 - Veredito final e relatório em página, PDF e CSV.
-- Dashboards com andamento e concordância, incluindo o kappa de Cohen.
+- Dashboards com andamento e concordância percentual entre os avaliadores.
 - Convite e suspensão de avaliadores.
 
 **Administração:** apenas contas e convites.

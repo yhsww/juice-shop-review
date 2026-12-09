@@ -37,11 +37,6 @@
     <div class="value">{% if overall.agreement is not None %}{{ overall.agreement }}%{% else %}—{% endif %}</div>
     <div class="muted small">{{ overall.pairs }} cenário{{ overall.pairs|pluralize }} avaliado{{ overall.pairs|pluralize }} por ambos</div>
   </article>
-  <article class="stat">
-    <div class="label">Kappa de Cohen</div>
-    <div class="value">{% if overall.kappa is not None %}{{ overall.kappa|floatformat:2 }}{% else %}—{% endif %}</div>
-    <div class="muted small">{{ overall.kappa_label|capfirst }}</div>
-  </article>
 </section>
 
 <div class="dash-grid">
@@ -73,7 +68,7 @@
 {% if section == "dominios" %}
 <div class="table-scroll">
 <table class="data domain-table">
-  <thead><tr><th>Domínio</th><th>{{ name_a }}</th><th>{{ name_b }}</th><th class="w-120">Concordância</th><th class="w-150">Kappa</th></tr></thead>
+  <thead><tr><th>Domínio</th><th>{{ name_a }}</th><th>{{ name_b }}</th><th class="w-120">Concordância</th></tr></thead>
   <tbody>
   {% for d in domains %}
     <tr>
@@ -81,7 +76,6 @@
       <td>{% include "review/_stacked.html" with d=d.a total=d.total %}</td>
       <td>{% include "review/_stacked.html" with d=d.b total=d.total %}</td>
       <td class="mono">{% if d.agreement is not None %}{{ d.agreement }}%{% else %}—{% endif %} <span class="muted small">({{ d.pairs }})</span></td>
-      <td class="mono">{% if d.kappa is not None %}{{ d.kappa|floatformat:2 }}<div class="muted small kappa-label">{{ d.kappa_label }}</div>{% else %}—{% endif %}</td>
     </tr>
   {% endfor %}
   </tbody>
