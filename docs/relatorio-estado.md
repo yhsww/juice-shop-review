@@ -23,7 +23,7 @@ Atualizado em 2026-12-03, com base na versão mais recente do repositório `juic
 | 2 | Qual modelo e por quê | Parcial | `claude-sonnet-5` gerou os 140 textos; o papel do modelo é só redigir; o código aceita outros provedores | Justificar a escolha do modelo frente às alternativas e registrar a versão e a data de uso |
 | 3 | Qual o prompt | Resolvida | Prompt de sistema versionado (`reporting/llm/prompt.py`, versão 4) e impressão digital por texto | Levar o prompt para o texto da metodologia ou para um apêndice |
 | 4 | Como foi feito | Resolvida | Guia da automação: catálogo → execução → evidências → humanização → DOCX/CSV, com rastreabilidade | Nada essencial |
-| 5 | Ambiente | Resolvida, com ressalvas | Imagem fixada v20.3.0, Compose, `.env.example`, dependências declaradas | Registrar as versões efetivas usadas na execução (Python, Playwright, Chromium, máquina). Os documentos citam Python 3.10+ e 3.12+ |
+| 5 | Ambiente | Resolvida, com ressalvas | Imagem fixada v20.3.0, Compose, `.env.example`, dependências declaradas | Registrar as versões efetivas usadas na execução (Python, Playwright, Chromium, máquina). Os documentos citam Python 3.12+ |
 | 6 | Justificar a avaliação e treinar os avaliadores | Parcial | Revisão cega A/B, moderação, veredito em três níveis, concordância percentual, auditoria | Justificar o critério e a escala do veredito, escrever o guia do avaliador, fazer o treino e a calibração com exemplos, executar a avaliação e reportar a concordância |
 | 7 | Descrever como foi feita a automação | Resolvida | README, guia da automação e README do site de revisão | Nada essencial |
 

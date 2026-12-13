@@ -46,7 +46,7 @@ As telas funcionam em computador, tablet e celular, com tema claro e escuro.
 
 | Área | Tecnologias |
 |---|---|
-| Servidor | Python 3.13, Django 6.1 |
+| Servidor | Python 3.12+ (testado em 3.13), Django 6.1 |
 | Banco | SQLite, com triggers que protegem o histórico |
 | Interface | HTML, CSS e JavaScript sem framework |
 | CI | GitHub Actions |
