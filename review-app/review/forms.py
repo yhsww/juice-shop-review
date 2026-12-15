@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 
-from .models import Evaluation, User
+from review.models import Evaluation, User
 
 
 # Critério de cada veredito, mostrado ao lado das opções e no guia "Como avaliar".

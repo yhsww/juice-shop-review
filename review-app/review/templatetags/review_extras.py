@@ -22,5 +22,5 @@ def verdict_label(value):
 @register.simple_tag
 def catalog_total():
     """Número de cenários do catálogo (para a tela de entrada)."""
-    from review import catalog
+    from review.infrastructure import catalog
     return len(catalog.all_scenarios())

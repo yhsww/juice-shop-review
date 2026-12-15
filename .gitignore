@@ -1,13 +1,7 @@
 __pycache__/
 *.py[cod]
-.pytest_cache/
 .venv/
 .env
 
-# Generated execution artifacts are intentionally versioned:
-# - reports/executions: JSON/MD/HAR execution evidence and screenshots
-# - reports/humanized: textos gerados pela LLM
-# - reports/docx: final DOCX reports
-
-# Arquivos temporários do Microsoft Word
-~$*.docx
+# Evidências e textos avaliados (reports/) e catálogo (scenarios/) são versionados:
+# o site só os lê.

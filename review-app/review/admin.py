@@ -10,10 +10,10 @@ from django import forms
 from django.contrib import admin, messages
 from django.contrib.auth.admin import UserAdmin
 
-from .audit import record
-from .invites import invite_url, reset_url, role_taken
-from .models import AuditEvent, Invite, User
-from .security import AdminLoginForm
+from review.services.audit import record
+from review.services.invites import invite_url, reset_url, role_taken
+from review.models import AuditEvent, Invite, User
+from review.security.login_lockout import AdminLoginForm
 
 
 class InviteForm(forms.ModelForm):

@@ -6,6 +6,6 @@ class ReviewConfig(AppConfig):
     verbose_name = "Avaliação dos cenários"
 
     def ready(self):
-        from . import audit  # noqa: F401  (registra os sinais de login/logout)
-        from . import security  # noqa: F401  (bloqueio por tentativas de login)
-        from . import session_security  # noqa: F401  (registra o início absoluto da sessão)
+        from review.services import audit  # noqa: F401  (registra os sinais de login/logout)
+        from review.security import login_lockout  # noqa: F401  (bloqueio por tentativas de login)
+        from review.security import session_security  # noqa: F401  (registra o início absoluto da sessão)

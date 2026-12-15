@@ -56,20 +56,20 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "review.fetch_metadata.CrossSiteRequestGuardMiddleware",  # recusa pedidos de outros sites cedo
+    "review.security.fetch_metadata.CrossSiteRequestGuardMiddleware",  # recusa pedidos de outros sites cedo
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
-    "review.session_security.AbsoluteSessionTimeoutMiddleware",
+    "review.security.session_security.AbsoluteSessionTimeoutMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "django.middleware.csp.ContentSecurityPolicyMiddleware",
-    "review.headers.NoStoreForAuthenticatedMiddleware",
-    "review.headers.ExtraSecurityHeadersMiddleware",
-    "review.admin_guard.HideAdminMiddleware",  # depois dos cabeçalhos: o 404 dele também os recebe
-    "review.http_methods.RejectUnusedHttpMethodsMiddleware",
+    "review.security.headers.NoStoreForAuthenticatedMiddleware",
+    "review.security.headers.ExtraSecurityHeadersMiddleware",
+    "review.security.admin_guard.HideAdminMiddleware",  # depois dos cabeçalhos: o 404 dele também os recebe
+    "review.security.http_methods.RejectUnusedHttpMethodsMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
-    "review.errors.FriendlyErrorPagesMiddleware",  # por último: vê o 404/500 já convertido
+    "review.views.errors.FriendlyErrorPagesMiddleware",  # por último: vê o 404/500 já convertido
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -84,10 +84,10 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
-                "review.chat.unread_messages",
-                "review.context.site",
-                "review.context.evaluator_names",
-                "review.moderation.open_revisions",
+                "review.views.chat.unread_messages",
+                "review.views.context.site",
+                "review.views.context.evaluator_names",
+                "review.views.moderation.open_revisions",
             ],
         },
     },

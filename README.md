@@ -2,68 +2,46 @@
 
 [![Testes](https://github.com/yhsww/juice-shop-review/actions/workflows/tests.yml/badge.svg)](https://github.com/yhsww/juice-shop-review/actions/workflows/tests.yml)
 
-Site em Django para **revisão cega** de 140 cenários de teste do [OWASP Juice Shop](https://github.com/juice-shop/juice-shop). Duas pessoas avaliam cada cenário sem ver a resposta uma da outra, e uma moderação compara as avaliações passo a passo.
+O **Juice Shop Review** é um site em Django para a **revisão cega** de cenários de teste do [OWASP Juice Shop](https://github.com/juice-shop/juice-shop). Duas pessoas avaliam cada cenário sem ver a resposta uma da outra, e uma moderação compara as avaliações passo a passo.
 
-Este projeto é um desdobramento de [juice-shop-execution](https://github.com/yhsww/juice-shop-execution): a automação gera as evidências e os textos, e este site permite avaliá-los.
+Ele é a segunda etapa do [juice-shop-scenario-runner](https://github.com/yhsww/juice-shop-scenario-runner): a automação executa os cenários e grava evidências e textos; este site lê esse material e permite avaliá-lo.
 
 ![Tela de entrada](review-app/docs/imagens/entrar-novo.png)
 
-## Sumário
+## O que ele faz
 
-- [Funcionalidades](#funcionalidades)
-- [Stack](#stack)
-- [Rodando localmente](#rodando-localmente)
-- [Configuração](#configuração)
-- [Segurança](#segurança)
-- [Testes](#testes)
-- [Organização](#organização)
-- [Relação com a automação](#relação-com-a-automação)
-
-## Funcionalidades
-
-**Avaliadores (A e B)**
-- Cada cenário mostra o texto, as capturas de tela e as chamadas de API de cada passo.
-- Veredito em três níveis: conforme, conforme com ressalvas ou não conforme.
-- Comentário geral e por passo.
-- Um não acessa o que o outro escreveu; o filtro é feito no servidor e é testado.
-
-**Moderação**
-- Comparação lado a lado, com notas por passo.
-- Pedidos de revisão e conversa separada com cada avaliador.
-- Veredito final e relatório em página, PDF e CSV.
-- Dashboards com andamento e concordância, incluindo o kappa de Cohen.
-- Convite e suspensão de avaliadores.
-
-**Administração:** apenas contas e convites.
-
-As telas funcionam em computador, tablet e celular, com tema claro e escuro.
+- **Avaliadores (A e B):** abrem cada cenário, veem o texto, as capturas de tela e as chamadas de API de cada passo, escolhem um veredito e deixam comentários. Um avaliador nunca acessa o que o outro escreveu.
+- **Moderação:** compara as avaliações lado a lado, pede revisões, conversa com cada avaliador, registra o veredito final e gera o relatório (página, PDF e CSV). Os dashboards mostram andamento e concordância entre avaliadores.
+- **Administração:** contas e convites.
 
 ![Comparação das avaliações](review-app/docs/imagens/comparacao.png)
 
-![Dashboards da moderação](review-app/docs/imagens/dashboards.jpg)
+## Requisitos
 
-## Stack
+- Python 3.13
+- Nenhum serviço externo: o banco é SQLite
 
-| Área | Tecnologias |
-|---|---|
-| Servidor | Python 3.13, Django 6.1 |
-| Banco | SQLite, com triggers que protegem o histórico |
-| Interface | HTML, CSS e JavaScript sem framework |
-| CI | GitHub Actions |
+## Como executar
 
-## Rodando localmente
-
-```powershell
+```bash
 cd review-app
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements-dev.txt
 python manage.py migrate
 python manage.py seed_demo
 python manage.py runserver
 ```
 
-O `seed_demo` cria as contas `avaliador_a`, `avaliador_b` e `moderador` e mostra a senha no terminal. Ele só funciona em modo de desenvolvimento.
+O site abre em `http://127.0.0.1:8000`. O comando `seed_demo` cria as contas `avaliador_a`, `avaliador_b` e `moderador` e mostra a senha no terminal; ele só funciona em modo de desenvolvimento.
 
-Para testar com HTTPS, `python manage.py runhttps` sobe o site em `https://localhost:8443` com um certificado válido só para localhost.
+Para testar com HTTPS local:
+
+```bash
+python manage.py runhttps
+```
+
+O site sobe em `https://localhost:8443`.
 
 ## Configuração
 
@@ -77,48 +55,49 @@ As opções vêm de variáveis de ambiente `REVIEW_*`, lidas em [review-app/conf
 
 No servidor, instale apenas `requirements.txt`.
 
-## Segurança
-
-- HTTPS forçado com HSTS e cookies `__Host-`.
-- Content Security Policy com Trusted Types.
-- Recusa de requisições vindas de outros sites (Fetch Metadata) e proteção CSRF.
-- Bloqueio após tentativas de login erradas e limite de frequência de gravações.
-- Painel de administração escondido.
-- Histórico de avaliações e auditoria que o próprio banco impede de alterar.
-
 ## Testes
 
-```powershell
+```bash
 cd review-app
 python manage.py test review
 ```
 
-Rodam no GitHub Actions a cada push na `main` e em pull requests, junto com os testes da automação herdada.
+Os testes também rodam no GitHub Actions a cada push na `main` e em pull requests.
 
 ## Organização
 
 ```text
-review-app/          o site
-  config/            settings, urls e wsgi
-  review/            telas, moderação, relatório, auditoria e testes
-scenarios/           catálogo dos cenários (da automação)
-reports/             evidências e textos avaliados (da automação)
-automation/, reporting/, run.py   automação herdada
+review-app/
+  manage.py
+  config/               configuração do Django: settings, urls, wsgi e asgi
+  review/               o app
+    domain/             cálculos puros, sem Django: concordância (kappa) e geometria dos gráficos
+    infrastructure/     leitura dos arquivos de cenários e evidências (catalog)
+    services/           auditoria, controle de acesso por papel e convites
+    security/           proteções: cabeçalhos, CSRF entre sites, sessão, limites de uso, bloqueio de login
+    views/              telas e rotas, separadas por papel
+      accounts.py         entrada no site, convites e senha
+      evaluator.py        telas do avaliador
+      moderator.py        painel, histórico e comparação do moderador
+      dashboards.py       dashboards da moderação
+      evidence.py         capturas de tela e HAR
+      chat.py             conversas e notas
+      moderation.py       pedidos de revisão
+      report.py           veredito final e relatório
+      team.py             equipe de avaliadores
+    models.py           modelos e regras que o banco garante
+    migrations/         migrações do banco
+    templates/ static/  HTML, CSS, JavaScript e fontes
+    management/         comandos: seed_demo, runhttps, backup_db
+    tests/              testes, agrupados por área
+  docs/imagens/         imagens deste README
+scenarios/              catálogo dos cenários (gerado pela automação)
+reports/                evidências e textos avaliados (gerados pela automação)
 ```
 
-O site só lê `scenarios/` e `reports/`; nada ali é alterado.
+A dependência entre as camadas segue uma direção: `domain` não conhece Django nem as outras camadas; `infrastructure`, `services` e `security` não conhecem as telas. O teste `review/tests/test_architecture.py` verifica isso.
 
-## Relação com a automação
-
-Alterações na automação são feitas em [juice-shop-execution](https://github.com/yhsww/juice-shop-execution) e trazidas para cá:
-
-```powershell
-git remote add upstream https://github.com/yhsww/juice-shop-execution.git
-git fetch upstream
-git merge upstream/main
-```
-
-A documentação da automação está em [docs/guia-automacao.md](docs/guia-automacao.md).
+O site só lê `scenarios/` e `reports/`; nada ali é alterado por ele.
 
 ## Aviso
 
