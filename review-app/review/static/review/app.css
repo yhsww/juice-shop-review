@@ -463,7 +463,6 @@ table.data tr:last-child td { border-bottom: 0; }
 .legend li { display: inline-flex; align-items: center; gap: var(--space-1); }
 .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 .swatch.pending { border: 1px solid var(--line); }
-.kappa-label { font-family: var(--font); white-space: nowrap; }
 .domain-table .stacked { max-width: 260px; }
 .figure-card { margin: 0; }
 .figure-card.wide { margin-top: var(--space-4); }

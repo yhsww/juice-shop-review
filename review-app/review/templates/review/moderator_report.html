@@ -24,7 +24,6 @@
     <div class="stats">
       <div class="stat"><div class="label">Avaliados por A e B</div><div class="value">{{ summary.both }}<small> de {{ summary.total }}</small></div></div>
       <div class="stat"><div class="label">Concordância entre A e B</div><div class="value">{% if summary.agreement is not None %}{{ summary.agreement }}%{% else %}—{% endif %}</div><div class="muted small">{{ summary.agree }} iguais · {{ summary.diverge }} diferentes</div></div>
-      <div class="stat"><div class="label">Kappa de Cohen</div><div class="value">{% if summary.kappa is not None %}{{ summary.kappa|floatformat:2 }}{% else %}—{% endif %}</div><div class="muted small">{{ summary.kappa_label }}</div></div>
       <div class="stat"><div class="label">Divergências decididas</div><div class="value">{{ summary.diverge_decided }}<small> de {{ summary.diverge }}</small></div></div>
     </div>
   </section>
@@ -41,10 +40,10 @@
     <h2 id="r-dominios">Por domínio</h2>
     <div class="table-scroll">
       <table class="data">
-        <thead><tr><th>Domínio</th><th class="num">Cenários</th><th class="num">Avaliados por A e B</th><th class="num">Concordância</th><th class="num">Kappa</th>{% for value, label, count in summary.final %}<th class="num">{{ label }}</th>{% endfor %}</tr></thead>
+        <thead><tr><th>Domínio</th><th class="num">Cenários</th><th class="num">Avaliados por A e B</th><th class="num">Concordância</th>{% for value, label, count in summary.final %}<th class="num">{{ label }}</th>{% endfor %}</tr></thead>
         <tbody>
           {% for d in domains %}
-            <tr><td>{{ d.name }}</td><td class="num">{{ d.total }}</td><td class="num">{{ d.both }}</td><td class="num">{% if d.agreement is not None %}{{ d.agreement }}%{% else %}—{% endif %}</td><td class="num">{% if d.kappa is not None %}{{ d.kappa|floatformat:2 }}{% else %}—{% endif %}</td>{% for value, label, count in d.final %}<td class="num">{{ count }}</td>{% endfor %}</tr>
+            <tr><td>{{ d.name }}</td><td class="num">{{ d.total }}</td><td class="num">{{ d.both }}</td><td class="num">{% if d.agreement is not None %}{{ d.agreement }}%{% else %}—{% endif %}</td>{% for value, label, count in d.final %}<td class="num">{{ count }}</td>{% endfor %}</tr>
           {% endfor %}
         </tbody>
       </table>

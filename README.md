@@ -18,7 +18,7 @@ Ele é a segunda etapa do [juice-shop-scenario-runner](https://github.com/yhsww/
 
 ## Requisitos
 
-- Python 3.13
+- Python 3.12 ou superior (testado em 3.13)
 - Nenhum serviço externo: o banco é SQLite
 
 ## Como executar
@@ -71,7 +71,7 @@ review-app/
   manage.py
   config/               configuração do Django: settings, urls, wsgi e asgi
   review/               o app
-    domain/             cálculos puros, sem Django: concordância (kappa) e geometria dos gráficos
+    domain/             cálculos puros, sem Django: concordância percentual e geometria dos gráficos
     infrastructure/     leitura dos arquivos de cenários e evidências (catalog)
     services/           auditoria, controle de acesso por papel e convites
     security/           proteções: cabeçalhos, CSRF entre sites, sessão, limites de uso, bloqueio de login
