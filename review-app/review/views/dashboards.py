@@ -1,4 +1,4 @@
-"""Dashboards da moderação: andamento, concordância percentual e linha do tempo."""
+"""Dashboards da moderação: andamento, concordância (percentual e kappa) e linha do tempo."""
 from __future__ import annotations
 
 from collections import Counter
@@ -53,8 +53,10 @@ def moderator_dashboards(request, section: str = "geral"):
 
     def comparison(ids):
         pairs = [(a_map[sid].verdict, b_map[sid].verdict) for sid in ids if sid in a_map and sid in b_map]
+        kappa = metrics.cohen_kappa(pairs, verdicts)
         share = metrics.agreement(pairs)
-        return {"pairs": len(pairs), "agreement": None if share is None else round(100 * share)}
+        return {"pairs": len(pairs), "agreement": None if share is None else round(100 * share),
+                "kappa": kappa, "kappa_label": metrics.kappa_label(kappa)}
 
     ids = [s.id for s in everything]
     timeline = _timeline(ids, verdicts)

@@ -11,7 +11,7 @@ Ele é a segunda etapa do [juice-shop-scenario-runner](https://github.com/yhsww/
 ## O que ele faz
 
 - **Avaliadores (A e B):** abrem cada cenário, veem o texto, as capturas de tela e as chamadas de API de cada passo, escolhem um veredito e deixam comentários. Um avaliador nunca acessa o que o outro escreveu.
-- **Moderação:** compara as avaliações lado a lado, pede revisões, conversa com cada avaliador, registra o veredito final e gera o relatório (página, PDF e CSV). Os dashboards mostram andamento e concordância entre avaliadores.
+- **Moderação:** compara as avaliações lado a lado, pede revisões, conversa com cada avaliador, registra o veredito final e gera o relatório (página, PDF e CSV). Os dashboards e o relatório mostram o andamento e a concordância entre avaliadores (percentual e kappa de Cohen).
 - **Administração:** contas e convites.
 
 ![Comparação das avaliações](review-app/docs/imagens/comparacao.png)
@@ -71,7 +71,7 @@ review-app/
   manage.py
   config/               configuração do Django: settings, urls, wsgi e asgi
   review/               o app
-    domain/             cálculos puros, sem Django: concordância percentual e geometria dos gráficos
+    domain/             cálculos puros, sem Django: concordância percentual, kappa de Cohen e geometria dos gráficos
     infrastructure/     leitura dos arquivos de cenários e evidências (catalog)
     services/           auditoria, controle de acesso por papel e convites
     security/           proteções: cabeçalhos, CSRF entre sites, sessão, limites de uso, bloqueio de login

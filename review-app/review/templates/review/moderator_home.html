@@ -16,7 +16,7 @@
   <a class="stat stat-link" href="{% url 'moderator_dashboards' %}">
     <div class="label">Concordância</div>
     <div class="value">{% if agreement_pct is not None %}{{ agreement_pct }}%{% else %}—{% endif %}</div>
-    <div class="muted small">{{ both }} avaliado{{ both|pluralize }} por ambos</div>
+    <div class="muted small">{{ both }} avaliado{{ both|pluralize }} por ambos{% if kappa is not None %} · kappa {{ kappa|floatformat:2 }}{% endif %}</div>
   </a>
   <a class="stat stat-link" href="{% url 'moderator_scenario_list' %}?situacao=divergem">
     <div class="label">Divergências</div>

@@ -12,6 +12,7 @@ from django.core.paginator import Paginator
 from django.http import Http404
 from django.shortcuts import render
 
+from review.domain import metrics
 from review.infrastructure import catalog
 from review.models import AuditEvent, Evaluation, FinalDecision, ModeratorNote, RevisionRequest, User
 from review.services.audit import record, require_role
@@ -51,6 +52,8 @@ def moderator_home(request):
 
     both = [sid for sid in a_map if sid in b_map]
     agree = sum(1 for sid in both if a_map[sid].verdict == b_map[sid].verdict)
+    kappa = metrics.cohen_kappa([(a_map[sid].verdict, b_map[sid].verdict) for sid in both],
+                                Evaluation.Verdict.values)
     diverging = [s for s in everything if s.id in a_map and s.id in b_map
                  and a_map[s.id].verdict != b_map[s.id].verdict]
     recent = (AuditEvent.objects.select_related("actor")
@@ -62,6 +65,7 @@ def moderator_home(request):
         "both": len(both),
         "agree": agree,
         "diverge": len(both) - agree,
+        "kappa": kappa,
         "agreement_pct": round(100 * agree / len(both)) if both else None,
         "diverging": [(sc, a_map[sc.id], b_map[sc.id]) for sc in diverging[:6]],
         "recent": recent,
